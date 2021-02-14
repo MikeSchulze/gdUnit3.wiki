@@ -1,0 +1,218 @@
+*  A Overview of the GdUnit Asserts
+GdUnit is providing a set of assertions where give you helpful error messages and improves yor test code readability.
+Assertions are type organized and supports fluentable syntax writing.
+
+Examples of assertions:
+``` python
+# using common assert
+assert_that(person.name()).is_equal("Hoschi")
+assert_that(person.age()).is_equal(42)
+
+# using typed assert
+assert_str(person.address()).starts_with("Route 66") \
+    .ends_with("USA.") \
+    .not_contains("Santa")
+
+# using typed assert
+assert_arr(person.childrens()).has_size(4) \
+   .contains(["Max", "Moriz"]) \
+   .not_contains(["Luzi"])
+
+```
+
+*** Basic Build-In Type Asserts
+|Assert|Type|
+|[[assert_bool|Asserts#assert_bool]] | bool |
+|[[assert_int|Asserts#assert_int]] | int|
+|[[assert_float|Asserts#assert_float]] | float|
+|[[assert_str|Asserts#assert_str]] | String|
+
+For more details about Build-In types click here 
+[[https://docs.godotengine.org/en/stable/getting_started/scripting/gdscript/gdscript_basics.html#basic-built-in-types][Godot Build-In Types]]
+
+** Container Built-In Type Asserts 
+|Assert|Type|
+|[[assert_array|Asserts#assert_array]] | Array, PoolByteArray, PoolIntArray, PoolRealArray, PoolStringArray, PoolVector2Array, PoolVector3Array, PoolColorArray|
+|[[assert_dict|Asserts#assert_dict]] | Dictionary|
+
+For more details about Build-In types click here
+[[https://docs.godotengine.org/en/stable/getting_started/scripting/gdscript/gdscript_basics.html#container-built-in-types][Container built-in types]]
+
+*** Engine Build-In Type Asserts
+|Type|Assert|
+|[[assert_object|Asserts#assert_object]] | Object|
+|[[assert_file|Asserts#assert_file]] | File|
+
+*** The Common Assert
+|Assert|Type|
+|[[assert_that|Asserts#assert_that]]| auto typing|
+
+
+** assert_bool
+/GdUnitBoolAssert/
+
+An assertion tool to verify boolean values.
+
+|Function|Description|
+|[[is_equal|GdUnitBoolAssert#is_equal]]| Verifies that the current value is equal to the given one.|
+|[[is_not_equal|GdUnitBoolAssert#is_not_equal]]| Verifies that the current value is not equal to the given one.|
+|[[is_true|GdUnitBoolAssert#is_true]] | Verifies that the current value is true.|
+|[[is_false|GdUnitBoolAssert#is_false]]| Verifies that the current value is false.|
+
+
+
+** assert_int
+/GdUnitIntAssert/
+
+An assertion tool to verify integer values.
+
+|Function|Description|
+|[[is_equal|GdUnitIntAssert#is_equal]]| Verifies that the current value is equal to the given one.|
+|[[is_not_equal|GdUnitIntAssert#is_not_equal]]| Verifies that the current value is not equal to the given one.|
+|[[is_less|GdUnitIntAssert#is_less]]| Verifies that the current value is less than the given one.|
+|[[is_less_equal|GdUnitIntAssert#is_less_equal]]| Verifies that the current value is less than or equal the given one.|
+|[[is_greater|GdUnitIntAssert#is_greater]]| Verifies that the current value is greater than the given one.|
+|[[is_greater_equal|GdUnitIntAssert#is_greater_equal]]| Verifies that the current value is greater than or equal the given one.|
+|[[is_even|GdUnitIntAssert#is_even]] | Verifies that the current value is even.|
+|[[is_odd|GdUnitIntAssert#is_odd]] | Verifies that the current value is odd.|
+|[[is_negative|GdUnitIntAssert#is_negative]] | Verifies that the current value is negative.|
+|[[is_not_negative|GdUnitIntAssert#is_not_negative]] | Verifies that the current value is not negative.|
+|[[is_zero|GdUnitIntAssert#is_zero]] | Verifies that the current value is equal to zero.|
+|[[is_not_zero|GdUnitIntAssert#is_not_zero]] | Verifies that the current value is not equal to zero.|
+|[[is_in|GdUnitIntAssert#is_in]]| Verifies that the current value is in the given set of values.|
+|[[is_not_in|GdUnitIntAssert#is_not_in]]| Verifies that the current value is not in the given set of values.|
+|[[is_in_range|GdUnitIntAssert#is_in_range]]| Verifies that the current value is in range (from, to) inclusive from and to.|
+
+
+
+** assert_float
+/GdUnitFloatAssert/
+
+An assertion tool to verify float values.
+
+|Function|Description|
+|[[is_equal|GdUnitFloatAssert#is_equal]] | Verifies that the current value is equal to the given one.|
+|[[is_not_equal|GdUnitFloatAssert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
+|[[is_less|GdUnitFloatAssert#is_less]] | Verifies that the current value is less than the given one.|
+|[[is_less_equal|GdUnitFloatAssert#is_less_equal]] | Verifies that the current value is less than or equal the given one.|
+|[[is_greater|GdUnitFloatAssert#is_greater]] | Verifies that the current value is greater than the given one.|
+|[[is_greater_equal|GdUnitFloatAssert#is_greater_equal]] | Verifies that the current value is greater than or equal the given one.|
+|[[is_negative|GdUnitFloatAssert#is_negative]] | Verifies that the current value is negative.|
+|[[is_not_negative|GdUnitFloatAssert#is_not_negative]] | Verifies that the current value is not negative.|
+|[[is_zero|GdUnitFloatAssert#is_zero]] | Verifies that the current value is equal to zero.|
+|[[is_not_zero|GdUnitFloatAssert#is_not_zero]] | Verifies that the current value is not equal to zero.|
+|[[is_in|GdUnitFloatAssert#is_in]] | Verifies that the current value is in the given set of values.|
+|[[is_not_in|GdUnitFloatAssert#is_not_in]] | Verifies that the current value is not in the given set of values.|
+|[[is_in_range|GdUnitFloatAssert#is_in_range]] | Verifies that the current value is in range (from, to) inclusive from and to.|
+
+
+** assert_str
+/GdUnitStringAssert/
+
+An assertion tool to verify String values.
+
+|Function|Description|
+|[[is_equal|GdUnitStringAssert#is_equal]] | Verifies that the current String is equal to the given one.|
+|[[is_equal_ignoring_case|GdUnitStringAssert#is_equal_ignoring_case]] | Verifies that the current String is equal to the given one, ignoring case considerations.|
+|[[is_not_equal|GdUnitStringAssert#is_not_equal]] | Verifies that the current String is not equal to the given one.|
+|[[is_not_equal_ignoring_case|GdUnitStringAssert#is_not_equal_ignoring_case]] | Verifies that the current String is not equal to the given one, ignoring case considerations.|
+|[[is_empty|GdUnitStringAssert#is_empty]] | Verifies that the current String is empty, it has a length of 0.| 
+|[[is_not_empty|GdUnitStringAssert#is_not_empty]] | Verifies that the current String is not empty, it has a length of minimum 1.|
+|[[contains|GdUnitStringAssert#contains]] | Verifies that the current String contains the given String.|
+|[[contains_ignoring_case|GdUnitStringAssert#contains_ignoring_case]] | Verifies that the current String does not contain the given String, ignoring case considerations.|
+|[[not_contains|GdUnitStringAssert#not_contains]] | Verifies that the current String does not contain the given String.|
+|[[not_contains_ignoring_case|GdUnitStringAssert#not_contains_ignoring_case]]| Verifies that the current String does not contain the given String, ignoring case considerations.|
+|[[starts_with|GdUnitStringAssert#starts_with]] | Verifies that the current String starts with the given prefix.|
+|[[ends_with|GdUnitStringAssert#ends_with]] | Verifies that the current String ends with the given suffix.|
+|[[has_length|GdUnitStringAssert#has_length]] | Verifies that the current String has the expected length by used comparator.|
+
+
+** assert_array
+/GdUnitArrayAssert/
+
+An assertion tool to verify arrays.
+
+|Function|Description|
+|[[is_null|GdUnitArrayAssert#is_null]] | Verifies that the current value is null.|
+|[[is_not_null|GdUnitArrayAssert#is_not_null]] | Verifies that the current value is not null.|
+|[[is_equal|GdUnitArrayAssert#is_equal]] | Verifies that the current Array is equal to the given one.|
+|[[is_equal_ignoring_case|GdUnitArrayAssert#is_equal_ignoring_case]] | Verifies that the current Array is equal to the given one, ignoring case considerations.|
+|[[is_not_equal|GdUnitArrayAssert#is_not_equal]] | Verifies that the current Array is not equal to the given one.|
+|[[is_not_equal_ignoring_case|GdUnitArrayAssert#is_not_equal_ignoring_case]] | Verifies that the current Array is not equal to the given one, ignoring case considerations.|
+|[[is_empty|GdUnitArrayAssert#is_empty]] | Verifies that the current Array is empty, it has a size of 0.|
+|[[is_not_empty|GdUnitArrayAssert#is_not_empty]] | Verifies that the current Array is not empty, it has a size of minimum 1.|
+|[[has_size|GdUnitArrayAssert#has_size]] | Verifies that the current Array has a size of given value.|
+|[[contains|GdUnitArrayAssert#contains]] | Verifies that the current Array contains the given values, in any order.|
+|[[contains_exactly|GdUnitArrayAssert#contains_exactly]] | Verifies that the current Array contains exactly only the given values and nothing else, in same order.|
+
+
+** assert_dict
+/GdUnitDictionaryAssert/
+
+An assertion tool to verify dictionaries.
+
+*NOT YET IMPLEMENTED!!!*
+
+|Function|Description|
+|[[is_equal|GdUnitObjectAssert#is_equal]] | Verifies that the current value is equal to expected one.|
+|[[is_not_equal|GdUnitObjectAssert#is_not_equal]] | Verifies that the current value is not equal to expected one.|
+|[[is_not_equal|GdUnitObjectAssert#is_not_equal]] | Verifies that the current value is not equal to expected one.|
+|[[is_not_equal|GdUnitObjectAssert#is_not_equal]] | Verifies that the current value is not equal to expected one.|
+
+
+** assert_object
+/GdUnitObjectAssert/
+
+An assertion tool to verify Objects.
+
+|Function|Description|
+|[[is_equal|GdUnitObjectAssert#is_equal]]| Verifies that the current value is equal to expected one.|
+|[[is_not_equal|GdUnitObjectAssert#is_not_equal]]| Verifies that the current value is not equal to expected one.|
+|[[is_null|GdUnitObjectAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitObjectAssert#is_not_null]]| Verifies that the current value is not null.|
+|[[is_same|GdUnitObjectAssert#is_same]]| Verifies that the current value is the same as the given one.|
+|[[is_not_same|GdUnitObjectAssert#is_not_same]]| Verifies that the current value is not the same as the given one.|
+|[[is_instanceof|GdUnitObjectAssert#is_instanceof]]| Verifies that the current value is an instance of the given type.|
+|[[is_not_instanceof|GdUnitObjectAssert#is_not_instanceof]]| Verifies that the current value is not an instance of the given type.|
+
+
+** assert_result
+/GdUnitResultAssert/
+
+An assertion tool to verify a Result.
+
+|Function|Description|
+|[[is_null|GdUnitResultAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitResultAssert#is_not_null]]| Verifies that the current value is not null.|
+|[[is_success|GdUnitResultAssert#is_success]]| Verifies that the result is ends up with success.|
+|[[is_warning|GdUnitResultAssert#is_warning]]| Verifies that the result is ends up with warning.|
+|[[is_error|GdUnitResultAssert#is_error]]| Verifies that the result is ends up with error.|
+|[[contains_message|GdUnitResultAssert#contains_message]]| Verifies that the result contains the given message.|
+|[[is_value|GdUnitResultAssert#is_value]]| Verifies that the result contains the given value.|
+
+** assert_file
+/GdUnitFileAssert/
+|Function|Description|
+|is_file() | |
+|exists() | |
+|is_script() | |
+|contains_exactly | |
+
+
+** assert_that
+The assert_that is usefull if you not now about the type you want to test. You can use this assert on all types you want but for better test readability i prefear to use type save asserts.
+
+/GdUnitAssert/
+|Function|Description|
+|test_fail()|Let the test fail|
+|[[is_equal|Asserts#is_equal]] | Verifies that the current value is equal to the given one.|
+|[[is_not_equal|Asserts#is_not_equal]] | Verifies that the current value is not equal to the given one.|
+|[[is_null|Asserts#is_null]] | Verifies that the current value is null.|
+|[[is_not_null|Asserts#is_not_null]] | Verifies that the current value is not null.|
+|is_same ||
+|is_not_same ||
+|is_instanceof ||
+|has_error_message ||
+|as_error_message ||
+|with_error_info ||
+

@@ -1,0 +1,111 @@
+*** is_null
+Verifies that the current value is null.
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).is_null() -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(null).is_null()
+	
+	# should fail because it the current is an success Result and not null
+	assert_result(Result.success("")).is_null()
+```
+#+END_QUOTE
+
+*** is_not_null
+Verifies that the current value is not null.
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).is_not_null() -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(Result.success("")).is_not_null()
+	
+	# should fail because the current value is null
+	assert_result(null).is_not_null()
+```
+#+END_QUOTE
+
+*** is_success
+Verifies that the result is ends up with success
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).is_success() -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(Result.success("")).is_success()
+	
+	# should fail because the result is an error
+	assert_result(Result.error("a error")).is_success()
+```
+#+END_QUOTE
+
+*** is_warning
+Verifies that the result is ends up with warning
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).is_warning() -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(Result.warn("a warning")).is_warning()
+	
+	# should fail because the result is an error
+	assert_result(Result.error("a error")).is_warning()
+```
+#+END_QUOTE
+
+*** is_error
+Verifies that the result is ends up with error
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).is_error() -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(Result.error("a error")).is_error()
+	
+	# should fail because the result is an warning
+	assert_result(Result.warn("a warning")).is_error()
+```
+#+END_QUOTE
+
+*** contains_message
+Verifies that the result contains the given message
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).contains_message(<expected>) -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(Result.error("a error")).contains_message("a error")
+	assert_result(Result.warn("a warning")).contains_message("a warning")
+	
+	# should fail because the result not contains the expected messages
+	assert_result(Result.success("")).contains_message("Error 500")
+	assert_result(Result.warn("Warning xyz!")).contains_message("Warning aaa!")
+	assert_result(Result.error("Error 410")).contains_message("Error 500") 
+```
+#+END_QUOTE
+
+
+*** is_value
+Verifies that the result contains the given value
+#+BEGIN_QUOTE
+``` python
+func assert_result(<current>).is_value(<expected>) -> GdUnitResultAssert
+```
+``` python
+	# this assertion succeeds
+	assert_result(Result.success("")).is_value("")
+	var result_value = auto_free(Node.new())
+	assert_result(Result.success(result_value)).is_value(result_value)
+	
+	# should fail because the result not contains the expected values
+	assert_result(Result.success("")).is_value("abc")
+	assert_result(Result.success(result_value)).is_value("")
+```
+#+END_QUOTE

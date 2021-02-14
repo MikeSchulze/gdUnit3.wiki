@@ -1,4 +1,50 @@
-Welcome to the gdUnit3 wiki!
+# GdUnit3 - Godot Unit Test Framework ![Godot v3.2](https://img.shields.io/badge/Godot-v3.2-%23478cbf?logo=godot-engine&logoColor=white)
+
+***
+## GdUnit3 Beta Phase 
+## Please notice the plugin is still in beta phase and has current no acceptance to be bug free or complete
+ * You are welcome to test in and send me your feedback
+ * You are welcome to suggest improvements
+ * You are welcome to report bugs
+***
+
+GdUnit is a testing framework for Godot. GdUnit is important in the development of test-driven development and will help you to get your code bug free.
+
+[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/GdUnit.png]]
+
+## Main Features
+* Fully integrated in the Godot editor
+* Run test-suite(s) by using the context menu on FileSystem, ScriptEditor or GdUnitInspector
+* Create test's directly from the ScriptEditor
+* A spacious set of Asserts use to verfy your code
+* Fluentable syntax support
+* Test Fuzzing support
+* Mocking a class to simulate the implementation which you define the output of certain function
+* Spy on a instance to verify that a function has been called with certain parameters.
 
 
-test
+## Example
+``` python
+extends GdUnitTestSuite
+
+func test_example():
+	assert_str("This is a example message").has_length(25)
+	assert_str("This is a example message").starts_with("This is a ex")
+```
+
+## Getting Started
+* [Install](Install)
+* [Create your first Test](FirstStep)
+* [Test Suite](TestSuite)
+* [Asserts](Asserts)
+* [Mocking](Mocking)
+* [Spy](Spy)
+* [Fuzzing](Fuzzing)
+* [Tools and Monitoring](Tools)
+
+## License
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you shall be licensed under the MIT license, without any additional terms or conditions.
+
+## Contributors welcome!
+If you find bugs or have suggestions for improvement, feel free to open a isue!
+

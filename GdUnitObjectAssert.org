@@ -1,0 +1,135 @@
+*** is_equal
+Verifies that the current value is equal to expected one.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_equal(<expected>) -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	assert_object(Mesh.new()).is_equal(Mesh.new())
+	
+	# should fail because the current is an Mesh and we expect equal to a Skin
+	assert_object(Mesh.new()).is_equal(Skin.new())
+```
+#+END_QUOTE
+
+*** is_not_equal
+Verifies that the current value is not equal to expected one.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_not_equal(<expected>) -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	assert_object(Mesh.new()).is_not_equal(Skin.new())
+	
+	# should fail because the current is an Mesh and we expect not equal to a Mesh
+	assert_object(Mesh.new()).is_not_equal(Mesh.new())
+```
+#+END_QUOTE
+
+*** is_null
+Verifies that the current value is null.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_null() -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	assert_object(null).is_null()
+	
+	# should fail because it the current value is an Mesh and not null
+	assert_object(Mesh.new()).is_null()
+```
+#+END_QUOTE
+
+*** is_not_null
+Verifies that the current value is not null.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_not_null() -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	assert_object(Mesh.new()).is_not_null()
+	
+	# should fail because the current value is null
+	assert_object(null).is_not_null()
+```
+#+END_QUOTE
+
+*** is_same
+Verifies that the current value is the same as the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_same(<expected>) -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	var obj1 = Mesh.new()
+	var obj2 = obj1
+	var obj3 = obj1.duplicate()
+	assert_object(obj1).is_same(obj1)
+	assert_object(obj1).is_same(obj2)
+	assert_object(obj2).is_same(obj1)
+	
+	# should fail because because the current is not same instance as expected value
+	assert_object(null).is_same(obj1)
+	assert_object(obj1).is_same(obj3)
+	assert_object(obj3).is_same(obj1)
+	assert_object(obj3).is_same(obj2)
+```
+#+END_QUOTE
+
+*** is_not_same
+Verifies that the current value is not the same as the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_not_same(<expected>) -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	var obj1 = Mesh.new()
+	var obj2 = obj1
+	var obj3 = obj1.duplicate()
+	assert_object(null).is_not_same(obj1)
+	assert_object(obj1).is_not_same(obj3)
+	assert_object(obj3).is_not_same(obj1)
+	assert_object(obj3).is_not_same(obj2)
+	
+	# should fail because because the current is the same instance as expected value
+	assert_object(obj1).is_not_same(obj1)
+	assert_object(obj1).is_not_same(obj2)
+	assert_object(obj2).is_not_same(obj1)
+```
+#+END_QUOTE
+
+*** is_instanceof
+Verifies that the current value is an instance of the given type.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_instanceof(<expected>) -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	assert_object(Path.new()).is_instanceof(Node)
+		
+	# should fail because the current is not a instance of class Tree
+	assert_object(Path.new()).is_instanceof(Tree)
+```
+#+END_QUOTE
+
+*** is_not_instanceof
+Verifies that the current value is not an instance of the given type.
+#+BEGIN_QUOTE
+``` python
+func assert_object(<current>).is_not_instanceof(<expected>) -> GdUnitObjectAssert
+```
+``` python
+	# this assertion succeeds
+	assert_object(auto_free(Path.new())).is_not_instanceof(Tree)
+
+	# should fail because Path is a instance of class Node (Path < Spatial < Node < Object)
+	assert_object(Path.new()).is_not_instanceof(Node)
+```
+#+END_QUOTE

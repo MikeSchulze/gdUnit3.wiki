@@ -1,0 +1,166 @@
+* Tools
+
+GdUnit offers numerous functions that make it easier to write tests.
+
+** error_as_string
+Map Godot error number to a readable error message. See
+[[https://docs.godotengine.org/de/stable/classes/class_@globalscope.html#enum-globalscope-error][Error Codes]]
+#+BEGIN_QUOTE
+``` python
+func error_as_string(error_number :int) -> String:
+```
+#+END_QUOTE
+
+** auto_free()
+A little helper for automatically releasing your created objects after the test execution.
+
+/Objects do not manage memory. If a class inherits from Object, you will have to delete instances of it manually./
+/References keep an internal reference counter so that they are automatically released when no longer in use, and only then. References therefore do not need to be freed manually with Object.free./
+
+
+Use auto_free() to automatically released Objects when no longer in use.
+#+BEGIN_QUOTE
+``` python
+func auto_free(obj :Object) -> Object:
+```
+#+END_QUOTE
+Example:
+#+BEGIN_QUOTE
+``` python
+func test_is_not_instanceof():
+   # using auto_free() on Path object to register for freeing after the test is finished
+   assert_object(auto_free(Path.new())).is_not_instanceof(Tree)
+```
+#+END_QUOTE
+
+** create_temp_dir
+Creates a new directory under the temporary directory *user://tmp*.
+
+Useful for storing data during test execution. The directory is automatically deleted after the execution of the test suite.
+
+#+BEGIN_QUOTE
+``` python
+func create_temp_dir(relative_path :String) -> String:
+```
+#+END_QUOTE
+Example:
+#+BEGIN_QUOTE
+``` python
+func test_save_game_data():
+	# create a temporay directory to store test data
+	var temp_dir := create_temp_dir("examples/game/save")
+	var file_to_save := temp_dir + "/save_game.dat"
+	
+	var data = {
+		'user': "Hoschi",
+		'level': 42
+	}
+	var file := File.new()
+	file.open(file_to_save, File.WRITE)
+	file.store_line(JSON.print(data))
+	file.close()
+	
+        # the data is saved at "user://tmp/examples/game/save/save_game.dat"
+	assert_bool(file.file_exists(file_to_save)).is_true()
+
+```
+#+END_QUOTE
+
+** clean_temp_dir
+Deletes the temporary directory.
+
+Is called automatically after each execution of the test suite.
+#+BEGIN_QUOTE
+``` python
+   func clean_temp_dir():
+```
+#+END_QUOTE
+
+
+** create_temp_file
+Creates a new File under the temporary directory *user://tmp* + <relative_path>
+with given name <file_name> and given file <mode> (default = File.WRITE).
+
+If success the returned File is automatically closed after the execution of the test suite.
+#+BEGIN_QUOTE
+``` python
+func create_temp_file(relative_path :String, file_name :String, mode :=File.WRITE) -> File:
+```
+#+END_QUOTE
+Example:
+We create a small test file in the beginning of a test suite on *before()* and read it later on the test.
+It is not need to close the file (e.g. you forgot it to close), the GdUnit test runner will close it automaticaly.
+#+BEGIN_QUOTE
+``` python
+# setup test data
+func before():
+	# opens a tmp file with WRITE mode under "user://tmp/examples/game/game.sav" (auto closed)
+	var file := create_temp_file("examples/game", "game.sav")
+	assert_object(file).is_not_null()
+	# write some example data
+	file.store_line("some data")
+	# not needs to be manually close, will be auto closed before test execution
+	
+func test_create_temp_file():
+	# opens the stored tmp file with READ mode under "user://tmp/examples/game/game.sav" (auto closed)
+	var file_read := create_temp_file("examples/game", "game.sav", File.READ)
+	assert_object(file_read).is_not_null()
+	assert_str(file_read.get_as_text()).is_equal("some data\n")
+	# not needs to be manually close, will be auto closed after test suite execution
+```
+#+END_QUOTE
+
+** resource_as_array
+Reads a resource by given path <resource_path> into an pooled string array.
+#+BEGIN_QUOTE
+``` python
+func resource_as_array(resource_path :String) -> PoolStringArray:
+```
+#+END_QUOTE
+Example:
+#+BEGIN_QUOTE
+``` python
+	var rows = ["row a", "row b"]
+	var file_content := resource_as_array("res://myproject/test/resources/TestRows.txt")
+	assert_array(rows).contains_exactly(file_content)
+```
+#+END_QUOTE
+
+** resource_as_string
+Reads a resource by given path <resource_path> and returned the content as String.
+#+BEGIN_QUOTE
+``` python
+func resource_as_string(resource_path :String) -> String:
+```
+#+END_QUOTE
+Example:
+#+BEGIN_QUOTE
+``` python
+	var rows = "row a\nrow b\n"
+	var file_content := resource_as_string("res://myproject/test/resources/TestRows.txt")
+	assert_string(rows).is_equal(file_content)
+```
+#+END_QUOTE
+
+* Monitoring
+** Orphan Nodes or leaking Memory
+In Godot, objects that are not freed are called *orphan nodes*. When you start writing a test, you often have no way of knowing whether all of the objects you created were properly shared after the test was run.
+One helping tool is using [[Tools#auto_free]] to manage your object.
+
+GdUnit will help you by reporting detected orphan nodes for each test run in the status bar.
+A green icon indicates no orphan nodes detected and a red blinking icon warns you to have detected orphan nodes.
+
+[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/monitoring/orphan-nodes.png]]
+
+Use the button to jump to the first orphan node to inspect.
+Orphan nodes are reported and marked in yellow for each test step as before(), before_test() and the test itself.
+
+I recommend checking your implementation if any orphan nodes are detected, follow the guide to fix.
+
+[[How to fix Orphan Nodeds|fix_orphan_nodes]]
+
+** Test Execution Time
+On the status bar at the bottom left the total elapsed execution time is shown.
+The execution time is messured to for each testsuite and testcase and can be read on each element in the tree inspector.
+
+[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/monitoring/execution-time.png]]

@@ -1,0 +1,253 @@
+* Mocking
+
+** Definition
+A mock object is a dummy implementation for an class in which you define the output of certain function calls. Mock objects are configured to perform a certain behavior during a test and tracks all function calls and their parameters to the mocked object.
+
+This kind of testing is sometimes called behavior testing. Behavior testing does not check the result of a function call, but it checks that a function is called with the right parameters.
+
+You can use verify() to verify that the specified conditions are met. For example, you can verify that a function has been called with certain parameters. 
+
+
+** Using Mocks
+Using mocks in GdUnit is very simple.
+
+Use /mock(<class_name>)/ or /mock(<resource_path>)/ to create a mocked object instance by given class name or path. A mocked instance is marked for auto free, you don't need to free it manually.
+
+To enable creation a mock by class name you have to defined the class_name in your class otherwise the class must be mock by resource path.
+``` python
+class_name TestClass
+
+...
+```
+#+BEGIN_QUOTE
+``` python
+  var mock := mock(TestClass)
+```
+``` python
+  var mock := mock("res://project_name/src/TestClass.gd")
+```
+#+END_QUOTE
+
+GdUnit allows you to use mock in fluent syntax to improve the readability of the tests.
+
+#+BEGIN_QUOTE
+``` python
+do_return(<value>).on(<mock>).function(<args>)
+
+verify(<mock>).function(<args>)
+```
+#+END_QUOTE
+
+Here an small example to mock class 'TestClass' with a function `message`.
+#+BEGIN_QUOTE
+``` python
+class_name TestClass
+extends Node
+
+func message() -> String:
+   return "a message"
+
+func path() -> Path:
+   return Path.new()
+
+```
+``` python
+func test_mock():
+    # build a mock for class 'TestClass' as TestClass
+    var mock := mock(TestClass) as TestClass
+  
+    # returns by default an empty String
+    assert_str(mock.message()).is_equal("")
+
+    # returns by default a null value
+    assert_object(mock.path()).is_null()
+
+    # configure the return value for function message() to value 'custom message'
+    do_return("custom message").on(mock).message()
+
+    # now the function message will return 'custom message'
+    assert_str(mock.message()).is_equal("custom message")
+```
+#+END_QUOTE
+
+** Mock a Inner Class
+With GdUnit you can also mock simple a inner class by using /mock(<class_name>)/ by some preconditions.
+
+** Configure the Mock
+GdUnit allows you to configure the return values of certain function calls for a mock. 
+
+Unconfigured function calls do return a "default" value:
+*** Default Return Values
+#+BEGIN_QUOTE
+``` python
+	TYPE_NIL           : null
+	TYPE_BOOL          : false
+	TYPE_INT           : 0
+	TYPE_REAL          : 0.0
+	TYPE_STRING        : ""
+	TYPE_VECTOR2       : Vector2.ZERO
+	TYPE_RECT2         : Rect2()
+	TYPE_VECTOR3       : Vector3.ZERO
+	TYPE_TRANSFORM2D   : Transform2D()
+	TYPE_PLANE         : Plane()
+	TYPE_QUAT          : Quat()
+	TYPE_AABB          : AABB()
+	TYPE_BASIS         : Basis()
+	TYPE_TRANSFORM     : Transform()
+	TYPE_COLOR         : Color()
+	TYPE_NODE_PATH     : NodePath()
+	TYPE_RID           : RID()
+	TYPE_OBJECT        : null
+	TYPE_DICTIONARY    : Dictionary()
+	TYPE_ARRAY         : Array()
+	TYPE_RAW_ARRAY     : PoolByteArray()
+	TYPE_INT_ARRAY     : PoolIntArray()
+	TYPE_REAL_ARRAY    : PoolRealArray()
+	TYPE_STRING_ARRAY  : PoolStringArray()
+	TYPE_VECTOR2_ARRAY : PoolVector2Array()
+	TYPE_VECTOR3_ARRAY : PoolVector3Array()
+	TYPE_COLOR_ARRAY   : PoolColorArray()
+```
+#+END_QUOTE
+ 
+*** do_return
+Configures a return value for the specified function and used arguments.
+#+BEGIN_QUOTE
+``` python
+do_return(<value>).on(<mock>).function(<args>)
+```
+``` python
+	var mocked_node : Node = mock(Node)
+
+	# is return 0 by default
+	mocked_node.get_child_count()
+	# configure to return 10 when 'get_child_count()' is called
+	do_return(10).on(mocked_node).get_child_count()
+	# will now return 10
+	mocked_node.get_child_count()
+	
+	# is return 'null' by default
+	var node = mocked_node.get_child(0)
+	assert_object(node).is_null()
+	
+	# configure to return a mocked 'Camera' for child 0
+	do_return(mock(Camera)).on(mocked_node).get_child(0)
+	# configure to return a mocked 'Area' for child 1
+	do_return(mock(Area)).on(mocked_node).get_child(1)
+	
+	# will now return the Camera node
+	var node0 = mocked_node.get_child(0)
+	assert_object(node0).is_instanceof(Camera)
+	# will now return the Area node
+	var node1 = mocked_node.get_child(1)
+	assert_object(node1).is_instanceof(Area)
+```
+#+END_QUOTE
+
+** Verification of function calls
+GdUnit keeps track of all the function calls and their arguments to the mock object. You can use the verify() method on the mock object to verify that the specified conditions are met.
+*** verify_no_interactions
+Verifies no interactions is happen on this mock
+#+BEGIN_QUOTE
+``` python
+verify_no_interactions(<mock>)
+```
+``` python
+	var mocked_node : Node = mock(Node)
+	
+	# test we have initial no interactions on this mock
+	verify_no_interactions(mocked_node)
+```
+#+END_QUOTE
+
+*** verify
+Verifies certain behavior happened at least once or exact number of times
+#+BEGIN_QUOTE
+``` python
+verify(<mock>, <times>).function(<args>)
+```
+``` python
+	var mocked_node :Node = mock(Node)
+	
+	# verify we have no interactions currently on this instance
+	verify_no_interactions(mocked_node)
+	
+	# call with different arguments
+	mocked_node.set_process(false) # 1 times
+	mocked_node.set_process(true) # 1 times
+	mocked_node.set_process(true) # 2 times
+	
+	# verify how often we called the function with different argument 
+	verify(mocked_node, 2).set_process(true) # in sum two times with true
+	verify(mocked_node, 1).set_process(false)# in sum one time with false
+
+	# verify total sum by using an argument matcher 
+	verify(mocked_node, 3).set_process(any_bool())
+```
+#+END_QUOTE
+
+** Mocking Modes
+
+*** RETURN_DEFAULTS (default mode)
+
+Use to return a [[Mocking|Default Return Values][default]] value for a build-in type or a null value for object types.
+#+BEGIN_QUOTE
+``` python
+    var mock := mock(TestClass) as TestClass
+  
+    # returns a default value (for String an empty value)
+    assert_str(mock.message()).is_equal("")
+
+    # set a the return value to 'custom message' for the function message()
+    do_return("custom message").on(mock).message()
+
+    # now the function message will return 'custom message'
+    assert_str(mock.message()).is_equal("custom message")
+```
+#+END_QUOTE
+
+*** CALL_REAL_FUNC
+
+Use to call the real implementation to return the original value if not overriden by **do_return()**.
+
+Helpful when you only want to mock partial functions of a class.
+#+BEGIN_QUOTE
+``` python
+    # build a mock with mode CALL_REAL_FUNC
+    var mock := mock(TestClass, CALL_REAL_FUNC) as TestClass
+  
+    # returns the real implementation value
+    assert_str(mock.message()).is_equal("a message")
+    # returns the original path value
+    assert_object(mock.path()).is_not_null()
+
+    # set a the return value to 'custom message' for the function message()
+    do_return("custom message").on(mock).message()
+
+    # now the function message will return 'custom message'
+    assert_str(mock.message()).is_equal("custom message")
+```
+#+END_QUOTE
+
+*** RETURN_DEEP_STUB - WORK IN PROGRESS -- NOT SUPPORTED YET!!!
+
+Use to return a default value for build-in types or a fully mocked value for Object types.
+#+BEGIN_QUOTE
+``` python
+    # build a mock with mode RETURN_DEEP_STUB
+    var mock := mock(TestClass, RETURN_DEEP_STUB) as TestClass
+  
+    # returns a default value 
+    assert_str(mock.message()).is_equal("")
+
+    # returns a mocked Path value
+    assert_object(mock.path()).is_not_null()
+
+```
+#+END_QUOTE
+
+** Argument Matchers and mocks
+To verify function calls by specific arguments you can use an argument matcher.
+This allows you to verify function calls by a specific type or class argument.
+
+For more details please show at [[Argument Matchers|ArgumentMatchers#argument-matchers]]

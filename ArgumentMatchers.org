@@ -1,0 +1,95 @@
+* Argument Matchers
+
+** Definition
+
+An argument matcher is designed to help verify the behavior of a function call by a specified argument type.
+
+That means we can test the call of a function without having to specify the exact argument value(s).
+
+#+BEGIN_QUOTE
+``` python
+	# instead of testing by an exact argument value
+	verify(mock, 2).set_message("This is a test")
+	# If you only interested the fuction is called 2 times by any string value you can simplify by
+	verify(mock, 2).set_message(any_string())
+
+```
+#+END_QUOTE
+
+
+** Argument Matcher
+
+#+BEGIN_QUOTE
+``` python
+verify(<mock>, <times>).function(<arg_matcher>)
+verify(<spy>, <times>).function(<arg_matcher>)
+```
+Example of using the argument matcher on a mock
+``` python
+	mocked_node.set_process(false) # 1 times
+	mocked_node.set_process(true) # 1 times
+	mocked_node.set_process(true) # 2 times
+	# use argument matcher 'any_bool' to count the function calls with an boolean value
+	verify(mocked_node, 3).set_process(any_bool())
+```
+#+END_QUOTE
+
+GdUnit offers a number of argument matchers with which you can verify the behavior of function calls with an argument according to a certain type.
+|Argument Matcher|Description|
+|[[any()|ArgumentMatcher#any]] | Argument matcher to match any argument|
+|[[any_bool()|ArgumentMatcher#any_bool]] | Argument matcher to match any boolean value|
+|[[any_int()|ArgumentMatcher#any_int]] | Argument matcher to match any integer value|
+|[[any_float()|ArgumentMatcher#any_float]] | Argument matcher to match any float value|
+|[[any_string()|ArgumentMatcher#any_string]] | Argument matcher to match any string value|
+|[[any_class(class)|ArgumentMatcher#any_class]] | Argument matcher to match any instance of given class|
+
+** Custom Argument Matcher
+You can also just write your own argument matcher if it necessary. You can do this by extend from class *GdUnitArgumentMatcher* and implement the *is_match* function.
+
+#+BEGIN_QUOTE
+``` python
+# base class of all argument matchers
+class_name GdUnitArgumentMatcher
+extends Reference
+
+
+func is_match(value) -> bool:
+	return true
+```
+#+END_QUOTE
+
+Here an simple example of an custom argument matcher.
+#+BEGIN_QUOTE
+``` python
+class_name MyClass
+extends Reference
+
+var _value:int
+
+func set_value(value :int):
+	_value = value
+```
+``` python
+class CustomArgumentMatcher extends GdUnitArgumentMatcher:
+	var _peek :int
+	
+	func _init(peek :int):
+		_peek = peek
+
+	func is_match(value) -> bool:
+		return value > _peek
+
+func test_custom_matcher():
+	var mocked_test_class : MyClass = mock(MyClass)
+	
+	mocked_test_class.set_value(1000)
+	mocked_test_class.set_value(1001)
+	mocked_test_class.set_value(1002)
+	mocked_test_class.set_value(2002)
+	
+	# counts 1001, 1002, 2002 = 3 times
+	verify(mocked_test_class, 3).set_value(CustomArgumentMatcher.new(1000))
+	# counts 2002 = 1 times
+	verify(mocked_test_class, 1).set_value(CustomArgumentMatcher.new(2000))
+```
+#+END_QUOTE

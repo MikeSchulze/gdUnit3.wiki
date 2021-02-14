@@ -1,0 +1,98 @@
+* Spy
+** Definition
+A Spy is used to verify a certain behavior during a test and tracks all function calls and their parameters of an instance.
+
+
+** What is the difference between a Mock and an Spy?
+In difference to a mock the real implementation is called. It will still behave in the same way as the normal instance.
+
+** Using Spys
+Using the spy in GdUnit is very simple, use /spy(<instance>)/ to spy on an instance.
+
+#+BEGIN_QUOTE
+``` python
+  var spy:= spy(Node.new())
+```
+#+END_QUOTE
+
+GdUnit allows you to use the spy in fluent syntax to improve the readability of the tests.
+
+#+BEGIN_QUOTE
+``` python
+verify(<spy>).function(<args>)
+```
+#+END_QUOTE
+
+Here a small example to use the spy on a instance of the class 'TestClass'.
+#+BEGIN_QUOTE
+``` python
+class_name TestClass
+extends Node
+
+func message() -> String:
+   return "a message"
+
+func path() -> Path:
+   return Path.new()
+
+```
+``` python
+func test_spy():
+    # build a spy on an instance of class 'TestClass'
+    var spy:= spy(TestClass.new())
+  
+    # returns the original value from the implementation of TestClass#message()
+    assert_str(spy.message()).is_equal("a message")
+    # verify the function 'message' is called one times
+    verify(spy, 1).message()
+```
+#+END_QUOTE
+
+** Verification of function calls
+GdUnit keeps track of all function calls and their arguments to the syped instance. You can use verify() on the spy to verify that the specified conditions are met.
+*** verify_no_interactions
+Verifies no interactions is happen on the spy instance
+#+BEGIN_QUOTE
+``` python
+verify_no_interactions(<spy>)
+```
+``` python
+	var spy_node : Node = spy(Node.new())
+	
+	# test we have initial no interactions
+	verify_no_interactions(spy_node)
+```
+#+END_QUOTE
+
+*** verify
+Verifies certain behavior happened at least once or exact number of times
+#+BEGIN_QUOTE
+``` python
+verify(<spy>, <times>).function(<args>)
+```
+``` python
+	var spy_node :Node = spy(Node.new())
+	
+	# verify we have no interactions on this instance
+	verify_no_interactions(spy_node)
+	
+	# call with different arguments
+	spy_node.set_process(false) # 1 times
+	spy_node.set_process(true) # 1 times
+	spy_node.set_process(true) # 2 times
+	
+	# verify how often we called the function with different arguments
+	verify(spy_node, 2).set_process(true) # in sum two times with true
+	verify(spy_node, 1).set_process(false)# in sum one time with false
+
+	# verify total sum by using an argument matcher 
+	verify(spy_node, 3).set_process(any_bool())
+```
+#+END_QUOTE
+
+** Argument Matchers and Spys
+To verify function calls by specific arguments you can use an argument matcher.
+This allows you to verify function calls by a specific type or class argument.
+
+For more details please show at [[Argument Matchers|ArgumentMatchers#argument-matchers]]
+
