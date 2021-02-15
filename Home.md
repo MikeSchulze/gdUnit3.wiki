@@ -10,7 +10,7 @@
 
 GdUnit is a testing framework for Godot. GdUnit is important in the development of test-driven development and will help you to get your code bug free.
 
-[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/GdUnit.png]]
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/GdUnit.png]]
 
 ## Main Features
 * Fully integrated in the Godot editor
