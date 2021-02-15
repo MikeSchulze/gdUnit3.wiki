@@ -1,16 +1,16 @@
 * Install the GdUnit Plugin
 
 You have to install the GdUnit plugin over the Asset Lib in the Godot Editor.
-[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/Install-Asset Lib.png]]
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/Install-Asset Lib.png]]
 1. Select the tab AssetLib in the middle on the top
 2. Enter GdUnit in the search bar
 3. Select GdUnit and press install button
 4. Finally you have to activate the plugin
 
-[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/Activate-StepA.png]]
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/Activate-StepA.png]]
 1. Choose Project->Project Settings, click the Plugins tab and activate GdUnit.
 
-[[https://github.com/MikeSchulze/gdUnitWiki/wiki/images/Activate-StepB.png]]
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/Activate-StepB.png]]
 
 1. After activation the GdUnit inspector is displayed in the top left
 2. Done, GdUnit is ready to use
