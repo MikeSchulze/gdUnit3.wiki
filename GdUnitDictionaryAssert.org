@@ -58,6 +58,7 @@ func assert_dict(<current>).is_not_equal(<expected>) -> GdUnitDictionaryAssert:
 ```
 ``` python
 	# this assertion succeeds
+	assert_dict(null).is_not_equal({})
 	assert_dict({}).is_not_equal(null)
 	assert_dict({}).is_not_equal({1:1})
 	assert_dict({1:1}).is_not_equal({})
@@ -68,7 +69,6 @@ func assert_dict(<current>).is_not_equal(<expected>) -> GdUnitDictionaryAssert:
 	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1,  "key_b": "value_b"})
 	
 	# should fail
-	assert_dict(null).is_not_equal({})
 	assert_dict({}).is_not_equal({})
 	assert_dict({1:1}).is_not_equal({1:1})
 	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1, "key_a": "value_a"})
