@@ -30,7 +30,7 @@ func assert_dict(<current>).is_not_null() -> GdUnitDictionaryAssert
 
 
 *** is_equal
-Verifies that the current dictionary is equal to the given one. Equals verifies no order only if contains the same keys and values
+Verifies that the current dictionary is equal to the given one, ignoring order.
 #+BEGIN_QUOTE
 ``` python
 func assert_dict(<current>).is_equal(<expected>) -> GdUnitDictionaryAssert:
@@ -51,3 +51,29 @@ func assert_dict(<current>).is_equal(<expected>) -> GdUnitDictionaryAssert:
 ```
 #+END_QUOTE
 
+*** is_not_equal
+Verifies that the current dictionary is not equal to the given one, ignoring order.
+#+BEGIN_QUOTE
+``` python
+func assert_dict(<current>).is_not_equal(<expected>) -> GdUnitDictionaryAssert:
+```
+``` python
+	# this assertion succeeds
+	assert_dict({}).is_not_equal(null)
+	assert_dict({}).is_not_equal({1:1})
+	assert_dict({1:1}).is_not_equal({})
+	assert_dict({1:1}).is_not_equal({1:2})
+	assert_dict({2:1}).is_not_equal({1:1})
+	assert_dict({1:1}).is_not_equal({1:1, "key_a": "value_a"})
+	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1})
+	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1,  "key_b": "value_b"})
+	
+	
+	# should fail because the dictionary is null
+	assert_dict(null).is_not_equal({})
+	assert_dict({}).is_not_equal({})
+	assert_dict({1:1}).is_not_equal({1:1})
+	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1, "key_a": "value_a"})
+	assert_dict({"key_a": "value_a", 1:1}).is_not_equal({1:1, "key_a": "value_a"})
+```
+#+END_QUOTE
