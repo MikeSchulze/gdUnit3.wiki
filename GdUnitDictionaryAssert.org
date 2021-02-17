@@ -75,3 +75,19 @@ func assert_dict(<current>).is_not_equal(<expected>) -> GdUnitDictionaryAssert:
 	assert_dict({"key_a": "value_a", 1:1}).is_not_equal({1:1, "key_a": "value_a"})
 ```
 #+END_QUOTE
+
+*** is_empty
+Verifies that the current dictionary is empty, it has a size of 0.
+#+BEGIN_QUOTE
+``` python
+func assert_dict(<current>).is_empty() -> GdUnitDictionaryAssert:
+```
+``` python
+	# this assertion succeeds
+	assert_dict({}).is_empty()
+	
+	# should fail
+	assert_dict(null).is_empty()
+	assert_dict({1:1}).is_empty()
+```
+#+END_QUOTE
