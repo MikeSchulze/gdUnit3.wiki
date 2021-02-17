@@ -109,6 +109,24 @@ func assert_dict(<current>).is_not_empty() -> GdUnitDictionaryAssert:
 ```
 #+END_QUOTE
 
+*** has_size
+Verifies that the current dictionary has a size of given value.
+#+BEGIN_QUOTE
+``` python
+func assert_dict(<current>).has_size(<expected>) -> GdUnitDictionaryAssert:
+```
+``` python
+	# this assertion succeeds
+	assert_dict({}).has_size(0)
+	assert_dict({1:1, 2:1, 3:1}).has_size(3)
+	
+	# should fail
+	assert_dict(null).has_size(0)
+	assert_dict({}).has_size(1)
+	assert_dict({1:1, 2:1, 3:1}).has_size(4)
+```
+#+END_QUOTE
 
+	
 
 	
