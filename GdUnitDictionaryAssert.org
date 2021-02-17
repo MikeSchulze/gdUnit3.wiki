@@ -93,7 +93,7 @@ func assert_dict(<current>).is_empty() -> GdUnitDictionaryAssert:
 #+END_QUOTE
 
 *** is_not_empty
-# Verifies that the current dictionary is not empty, it has a size of minimum 1.
+Verifies that the current dictionary is not empty, it has a size of minimum 1.
 #+BEGIN_QUOTE
 ``` python
 func assert_dict(<current>).is_not_empty() -> GdUnitDictionaryAssert:
