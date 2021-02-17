@@ -91,3 +91,24 @@ func assert_dict(<current>).is_empty() -> GdUnitDictionaryAssert:
 	assert_dict({1:1}).is_empty()
 ```
 #+END_QUOTE
+
+*** is_not_empty
+# Verifies that the current dictionary is not empty, it has a size of minimum 1.
+#+BEGIN_QUOTE
+``` python
+func assert_dict(<current>).is_not_empty() -> GdUnitDictionaryAssert:
+```
+``` python
+	# this assertion succeeds
+	assert_dict({1:1}).is_not_empty()
+	assert_dict({1:1, "key_a": "value_a"}).is_not_empty()
+	
+	# should fail
+	assert_dict(null).is_not_empty()
+	assert_dict({}).is_not_empty()
+```
+#+END_QUOTE
+
+
+
+	
