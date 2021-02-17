@@ -43,8 +43,7 @@ func assert_dict(<current>).is_equal(<expected>) -> GdUnitDictionaryAssert:
 	# different order is also equals
 	assert_dict({"key_a": "value_a", 1:1}).is_equal({1:1, "key_a": "value_a" })
 	
-	
-	# should fail because the dictionary is null
+	# should fail
 	assert_dict({}).is_equal({1:1})
 	assert_dict({1:1}).is_equal({1:2})
 	assert_dict({1:1, "key_a": "value_a"}).is_equal({1:1, "key_b": "value_b"})
@@ -68,8 +67,7 @@ func assert_dict(<current>).is_not_equal(<expected>) -> GdUnitDictionaryAssert:
 	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1})
 	assert_dict({1:1, "key_a": "value_a"}).is_not_equal({1:1,  "key_b": "value_b"})
 	
-	
-	# should fail because the dictionary is null
+	# should fail
 	assert_dict(null).is_not_equal({})
 	assert_dict({}).is_not_equal({})
 	assert_dict({1:1}).is_not_equal({1:1})
