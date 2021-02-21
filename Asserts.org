@@ -163,6 +163,7 @@ An assertion tool to verify dictionaries.
 |[[has_size|GdUnitDictionaryAssert#has_size]] | Verifies that the current dictionary has a size of given value.|
 |[[contains_keys|GdUnitDictionaryAssert#contains_keys]]| Verifies that the current dictionary contains the given keys.|
 |[[contains_not_keys|GdUnitDictionaryAssert#contains_not_keys]]| Verifies that the current dictionary not contains the given keys.|
+|[[contains_key_value|GdUnitDictionaryAssert#contains_key_value]]| Verifies that the current dictionary contains the given key and value.|
 
 ** assert_object
 /GdUnitObjectAssert/
