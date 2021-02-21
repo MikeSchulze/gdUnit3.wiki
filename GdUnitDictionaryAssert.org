@@ -162,6 +162,22 @@ func assert_dict(<current>).contains_not_keys(<expected>: Array) -> GdUnitDictio
 ```
 #+END_QUOTE
 
+*** contains_key_value
+Verifies that the current dictionary contains the given key and value.
+#+BEGIN_QUOTE
+``` python
+func contains_key_value(<key>, <value>) -> GdUnitDictionaryAssert:
+```
+``` python
+	# this assertion succeeds
+	assert_dict({1:1}).contains_key_value(1, 1)
+	assert_dict({1:1, 2:2, 3:3}).contains_key_value(3, 3).contains_key_value(1, 1)
+	
+	# should fail
+	assert_dict({1:1}.contains_key_value(1, 2) # contains key '1' but with value '2'
+```
+#+END_QUOTE
+
 
 	
 
