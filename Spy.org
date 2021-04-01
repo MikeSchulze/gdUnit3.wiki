@@ -11,7 +11,7 @@ Using the spy in GdUnit is very simple, use /spy(<instance>)/ to spy on an insta
 
 #+BEGIN_QUOTE
 ``` python
-  var spy:= spy(Node.new())
+  var spy:= spy(auto_free(Node.new()))
 ```
 #+END_QUOTE
 
@@ -39,7 +39,7 @@ func path() -> Path:
 ``` python
 func test_spy():
     # build a spy on an instance of class 'TestClass'
-    var spy:= spy(TestClass.new())
+    var spy:= spy(auto_free(TestClass.new()))
   
     # returns the original value from the implementation of TestClass#message()
     assert_str(spy.message()).is_equal("a message")
@@ -57,10 +57,38 @@ Verifies no interactions is happen on the spy instance
 verify_no_interactions(<spy>)
 ```
 ``` python
-	var spy_node : Node = spy(Node.new())
+	var spy_node : Node = spy(auto_free(Node.new()))
 	
 	# test we have initial no interactions
 	verify_no_interactions(spy_node)
+```
+#+END_QUOTE
+
+*** verify_no_more_interactions
+Checks whether the specified spy has no further interaction.
+
+If the spy has recorded more interactions than you verified with `verify()`, an error is reported.
+#+BEGIN_QUOTE
+``` python
+verify_no_more_interactions(<spy>)
+```
+``` python
+	var spy_node : Node = spy(auto_free(Node.new()))
+	
+	# interact on two functions 
+	spy_node.is_a_parent_of(null)
+	spy_node.set_process(false)
+	# verify if interacts
+	verify(spy_node).is_a_parent_of(null)
+	verify(spy_node).set_process(false)
+	# finally we want to check no more interactions on this spy was happen
+	verify_no_more_interactions(spy_node)
+
+	# do an additional interaction without verify
+	spy_node.set_process(false)
+	# this will be fail because we have `set_process(false)` interaction
+	verify_no_more_interactions(spy_node)
+
 ```
 #+END_QUOTE
 
@@ -71,7 +99,7 @@ Verifies certain behavior happened at least once or exact number of times
 verify(<spy>, <times>).function(<args>)
 ```
 ``` python
-	var spy_node :Node = spy(Node.new())
+	var spy_node :Node = spy(auto_free(Node.new()))
 	
 	# verify we have no interactions on this instance
 	verify_no_interactions(spy_node)
@@ -87,6 +115,37 @@ verify(<spy>, <times>).function(<args>)
 
 	# verify total sum by using an argument matcher 
 	verify(spy_node, 3).set_process(any_bool())
+```
+#+END_QUOTE
+
+*** reset
+Resets the recorded function interactions of given spy.
+
+Sometimes we want to reuse an already created spy for different test scenarios and have to reset the recorded interactions. 
+#+BEGIN_QUOTE
+``` python
+reset(<spy>)
+```
+``` python
+	var spy_node : Node = spy(auto_free(Node.new()))
+	
+	# first testing interact on two functions 
+	spy_node.is_a_parent_of(null)
+	spy_node.set_process(false)
+	# verify if interacts,  at this point two interactions are recorded
+	verify(spy_node).is_a_parent_of(null)
+	verify(spy_node).set_process(false)
+
+
+	# now we want to test a other scenario and we need to reset the current recorded interactions
+	reset(spy_node)
+	# we verify the previously recorded interactions have been removed
+	verify_no_more_interactions(spy_node)
+
+	# continue testing ..
+	spy_node.set_process(true)
+	verify(spy_node).set_process(true)
+	verify_no_more_interactions(spy_node)
 ```
 #+END_QUOTE
 
