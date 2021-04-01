@@ -22,12 +22,16 @@
 * [[definition|Mocking#definition]]
 * [[do_return|Mocking#do_return]]
 * [[verify_no_interactions|Mocking#verify_no_interactions]]
+* [[verify_no_more_interactions|Mocking#verify_no_more_interactions]]
 * [[verify|Mocking#verify]]
+* [[reset|Mocking#reset]]
 
 #### [[Spy|Spy]]
 * [[definition|Spy#definition]]
 * [[verify_no_interactions|Spy#verify_no_interactions]]
+* [[verify_no_more_interactions|Spy#verify_no_more_interactions]]
 * [[verify|Spy#verify]]
+* [[reset|Spy#reset]]
 
 #### [[Argument Matchers|ArgumentMatchers]]
 * [[definition|ArgumentMatchers#definition]]
