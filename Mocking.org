@@ -160,6 +160,33 @@ verify_no_interactions(<mock>)
 ```
 #+END_QUOTE
 
+*** verify_no_more_interactions
+Checks whether the specified mock has no further interaction.
+If the mock has recorded more interactions than you verified with `verify()`, an error is reported.
+#+BEGIN_QUOTE
+``` python
+verify_no_more_interactions(<mock>)
+```
+``` python
+	var mocked_node : Node = mock(Node)
+	
+	# interact on two functions 
+	mocked_node.is_a_parent_of(null)
+	mocked_node.set_process(false)
+	# verify if interacts
+	verify(mocked_node).is_a_parent_of(null)
+	verify(mocked_node).set_process(false)
+	# finally we want to ckeck no more interactions on this mock was happen
+	verify_no_more_interactions(mocked_node)
+
+	# do an additional interaction without verify
+	mocked_node.set_process(false)
+	# this will be fail because we have `set_process(false)` interaction
+	verify_no_more_interactions(mocked_node)
+
+```
+#+END_QUOTE
+
 *** verify
 Verifies certain behavior happened at least once or exact number of times
 #+BEGIN_QUOTE
