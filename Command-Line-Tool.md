@@ -36,7 +36,7 @@ To get an overview of the available commands, execute it with the command `-?`.
 ```
 setx GODOT_BIN D:\develop\Godot.exe
 ```
-Now you can run your tests by `runtests [cmd]`
+Now you can run your tests by `runtest [cmd]`
 
 
 ## Preconditions to run on MacOs
@@ -48,7 +48,7 @@ Now you can run your tests by `runtests [cmd]`
 ``` 
  Set an alias to enable run the GdUnitTool by a single command.
 ```
- alias=runtests='godot --path $PWD -d -s ./addons/gdUnit3/GdUnitCmdTool.gd'
+ alias=runtest='godot --path $PWD -d -s ./addons/gdUnit3/GdUnitCmdTool.gd'
 ```
 
-Now you can run your tests by `runtests [cmd]`
+Now you can run your tests by `runtest [cmd]`
