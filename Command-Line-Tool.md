@@ -36,7 +36,7 @@ To get an overview of the available commands, execute it with the command `-?`.
 ```
 setx GODOT_BIN D:\develop\Godot.exe
 ```
-Now you can run your tests by `runtests.bat [cmd]`
+Now you can run your tests by `runtests [cmd]`
 
 
 ## Preconditions to run on MacOs
