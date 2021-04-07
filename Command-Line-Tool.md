@@ -55,3 +55,33 @@ Now you can run your tests by `runtest [cmd]`
 ```
 
 Now you can run your tests by `runtest [cmd]`
+
+## How to use
+**Please note the requirements described above!**
+
+You can use the tool to run a complete test package or only a specific set of execution definitions or tests.
+
+```
+# runs all testsiutes located under the directory '/myProject/test'
+testrun -a /myProject/test
+```
+
+You can specify one ore more directories for execution
+```
+# runs all testsiutes located under the directory /myProject/test/foo/bar1' and '/myProject/test/foo/bar3'
+testrun -a /myProject/test/foo/bar1 -a /myProject/test/foo/bar3
+```
+
+Sometimes it may be necessary to skip (ignore) some test suites or tests from test execution.
+
+You can do this easily with the command '-i'.
+```
+# runs all testsiutes located under the directory /myProject/test' exclusive all tests located under '/myProject/test/foo/bar3'
+testrun -a /myProject/test -i /myProject/test/foo/bar3
+```
+You can also specify skipping by testsuite name and/or testcase name.
+```
+# runs all testsiutes located under the directory /myProject/test' exclusive testsuite 'ClassATest' and 'ClassBTest:test_abc'
+testrun -a /myProject/test -i ClassATest -i ClassBTest:test_abc
+```
+
