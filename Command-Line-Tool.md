@@ -81,3 +81,14 @@ You can also specify skipping by testsuite name and/or testcase name.
 testrun -a /myProject/test -i ClassATest -i ClassBTest:test_abc
 ```
 
+## Advanced Options
+You can control the created reports by advanced options.
+```
+
+ [-rd, --report-directory]               Specifies the output directory in which the reports are to be written. The default is res://reports/.
+    -rd <directory>
+
+ [-rc, --report-count]                   Specifies how many reports are saved before they are deleted. The default is 20.
+    -rc <count>
+
+```
