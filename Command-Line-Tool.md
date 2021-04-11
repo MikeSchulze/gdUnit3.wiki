@@ -91,6 +91,11 @@ You can also specify skipping by testsuite name and/or testcase name.
 testrun -a /myProject/test -i ClassATest -i ClassBTest:test_abc
 ```
 
+The report is stored by default under `/reports`. You can also change the default report directory invidually with the option `-rd [directory]`.
+By default, the last 20 reports are saved, older reports are automatically deleted. You can change the number with `-rc [number]`.
+
+See next section.
+
 ## Advanced Options
 You can control the created reports by advanced options.
 
@@ -106,5 +111,20 @@ You can control the created reports by advanced options.
 To get an overview of all advaced options use `--help-advanced`.
 
 ## The Report
-At the end of a test run a report is generated which is stored by default under `/reports`. You can also change the default report directory invidually with the option `-rd [directory]`.
-By default, the last 20 reports are saved, older reports are automatically deleted. You can change the number with `-rc [number]`. 
+The GdUnit command line tool generates a modern HTML report with which you can quickly get an overview of the executed tests. 
+[[images/reports/GdUnit3Report-main.png]]
+
+
+### Report by Path
+You can switch between the full list of executed test-suites or the view collected by paths.
+[[images/reports/GdUnit3Report-sort-by-path.png]]
+If you click on a test-suite you can view the report for a specific test-suite.
+
+### Select a Testsuite Report
+By further selecting the test cases, the test errors can be viewed in the "Failure Report" window.
+[[images/reports/GdUnit3Report-suite-report.png]]
+
+### Logging
+If logging is enabled in your project, the report saves the current log and can be viewed by clicking `Logging`.
+[[images/reports/GdUnit3Report-logging.png]]
+
