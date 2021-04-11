@@ -41,14 +41,11 @@ Now you can run your tests by `runtest [cmd]`
 ## Preconditions to run on MacOS
 - setup test environment as follow
   
-  Set an alias 'godot' to godot installation path.
+ Add the environment variable `GODOT_BIN` by open a termial and enter the command.
+ Replace the path '/Applications/Godot.app/Contents/MacOS/Godot' with your own location where you have Godot installed.
 ```
- alias godot='//Applications/Godot.app/Contents/MacOS/Godot'
+ export GODOT_BIN=/Applications/Godot.app/Contents/MacOS/Godot
 ``` 
- Set an alias to enable run the GdUnitTool by a single command.
-```
- alias=runtest='godot --path $PWD -d -s ./addons/gdUnit3/GdUnitCmdTool.gd'
-```
 
 Now you can run your tests by `runtest [cmd]`
 
