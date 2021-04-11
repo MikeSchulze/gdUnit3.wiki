@@ -1,6 +1,6 @@
 # GdUnit3 Command Line Tool
 Gdunit3 provides a tool that allows you to run a specific set of test suites and tests offline from the command line.
-The tool is called 'GdUnit3CmdTool' and is located in the plugin folder of gdUnit3 and provides a set of commands.
+The tool is called 'runtest' and is located in the project folder and provides a set of commands.
 To get an overview of the available commands, execute it with the command `-help`.
 
 
@@ -60,7 +60,7 @@ Now you can run your tests by `runtest [cmd]`
  export GODOT_BIN=/Applications/Godot.app/Contents/MacOS/Godot
 ``` 
 
-Now you can run your tests by `runtest [cmd]`
+Now you can run your tests by `./runtest.sh [cmd]`
 
 ## How to use
 **Please note the requirements described above!**
