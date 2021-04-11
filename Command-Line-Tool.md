@@ -93,6 +93,7 @@ testrun -a /myProject/test -i ClassATest -i ClassBTest:test_abc
 
 ## Advanced Options
 You can control the created reports by advanced options.
+
 ```
 
  [-rd, --report-directory]               Specifies the output directory in which the reports are to be written. The default is res://reports/.
@@ -102,6 +103,7 @@ You can control the created reports by advanced options.
     -rc <count>
 
 ```
+To get an overview of all advaced options use `--help-advanced`.
 
 ## The Report
 At the end of a test run a report is generated which is stored by default under `/reports`. You can also change the default report directory invidually with the option `-rd [directory]`.
