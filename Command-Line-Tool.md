@@ -31,7 +31,7 @@ To get an overview of the available commands, execute it with the command `-help
 - setup test environment as follow
 
   Add the environment variable `GODOT_BIN` by open a termial and enter the command.
-  Replace the path 'D:\develop\Godot.exe' with your own location where you have Godot installed.
+  Replace the path `D:\develop\Godot.exe` with your own location where you have Godot installed.
 ```
 setx GODOT_BIN D:\develop\Godot.exe
 ```
@@ -41,8 +41,8 @@ Now you can run your tests by `runtest [cmd]`
 ## Preconditions to run on MacOS
 - setup test environment as follow
   
- Add the environment variable `GODOT_BIN` by open a termial and enter the command.
- Replace the path '/Applications/Godot.app/Contents/MacOS/Godot' with your own location where you have Godot installed.
+  Add the environment variable `GODOT_BIN` by open a termial and enter the command.
+  Replace the path `/Applications/Godot.app/Contents/MacOS/Godot` with your own location where you have Godot installed.
 ```
  export GODOT_BIN=/Applications/Godot.app/Contents/MacOS/Godot
 ``` 
