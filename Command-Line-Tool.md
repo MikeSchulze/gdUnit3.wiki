@@ -1,6 +1,6 @@
 # GdUnit3 Command Line Tool
-Gdunit3 provides a tool that allows you to run a specific set of test suites and tests offline from the command line.
-The tool is called 'runtest' and is located in the project folder and provides a set of commands.
+Gdunit3 provides a tool that allows you to run a specific set of test suites and tests from the command line.
+The tool is named 'runtest' and is located in the project folder and provides a set of commands.
 To get an overview of the available commands, execute it with the command `-help`.
 
 
