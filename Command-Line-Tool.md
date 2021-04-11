@@ -102,3 +102,7 @@ You can control the created reports by advanced options.
     -rc <count>
 
 ```
+
+## The Report
+At the end of a test run a report is generated which is stored by default under `/reports`. You can also change the default report directory invidually with the option `-rd [directory]`.
+By default, the last 20 reports are saved, older reports are automatically deleted. You can change the number with `-rc [number]`. 
