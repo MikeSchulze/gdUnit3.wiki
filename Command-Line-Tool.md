@@ -35,6 +35,19 @@ To get an overview of the available commands, execute it with the command `-help
 ```
 setx GODOT_BIN D:\develop\Godot.exe
 ```
+- The GdUnit tool uses colored console output and needs to be enabled manually under Windows 10.
+
+  **Do it manually by open regedit:**
+
+  The registry key at HKEY_CURRENT_USER\Console\VirtualTerminalLevel sets the global default behavior for processing ANSI escape sequences. Create a     
+  DWORD key (if necessary) and set its value to 1 to globally enable (or 0 to disable`) ANSI processing by default.
+  
+  **Do this with the following command and open the terminal again:**
+```
+  REG ADD HKCU\CONSOLE /f /v VirtualTerminalLevel /t REG_DWORD /d 1
+```
+
+
 Now you can run your tests by `runtest [cmd]`
 
 
