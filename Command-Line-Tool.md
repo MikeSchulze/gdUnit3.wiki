@@ -122,7 +122,7 @@ If you click on a test-suite you can view the report for a specific test-suite.
 
 ### Select a Testsuite Report
 By further selecting the test cases, the test errors can be viewed in the "Failure Report" window.
-[[images/reports/GdUnit3Report-suite-report.png]]
+[[images/reports/GdUnit3Report-failure-report.png]]
 
 ### Logging
 If logging is enabled in your project, the report saves the current log and can be viewed by clicking `Logging`.
