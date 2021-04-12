@@ -21,6 +21,7 @@ GdUnit is a testing framework for Godot. GdUnit is important in the development 
 * Test Fuzzing support
 * Mocking a class to simulate the implementation which you define the output of certain function
 * Spy on a instance to verify that a function has been called with certain parameters.
+* Command Line Tool [[Command-Line-Tool]]
 
 
 ## Example
