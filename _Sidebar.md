@@ -44,6 +44,8 @@
 * [[seed|Fuzzing#setting-fuzzer-seed]]
 
 ### [[Tools & Montitoring|Tools]]
+#### [[Command-Line-Tool]]
+
 #### [[Tools|Tools]]
 * [[error_as_string|Tools#error_as_string]]
 * [[auto_free|Tools#auto_free]]
