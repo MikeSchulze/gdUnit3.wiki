@@ -44,7 +44,9 @@
 * [[seed|Fuzzing#setting-fuzzer-seed]]
 
 ### [[Tools & Montitoring|Tools]]
-#### [[Command-Line-Tool]]
+#### [[Command Line Tool]]
+* [[how to use|Command-Line-Tool#how-to-use]]
+* [[html report|Command-Line-Tool#the-report]]
 
 #### [[Tools|Tools]]
 * [[error_as_string|Tools#error_as_string]]
