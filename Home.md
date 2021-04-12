@@ -42,6 +42,7 @@ func test_example():
 * [Spy](Spy)
 * [Fuzzing](Fuzzing)
 * [Tools and Monitoring](Tools)
+* [Command Line Tool](Command-Line-Tool)
 
 ## License
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you shall be licensed under the MIT license, without any additional terms or conditions.
