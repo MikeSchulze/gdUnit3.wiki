@@ -144,6 +144,8 @@ An assertion tool to verify arrays.
 |[[has_size|GdUnitArrayAssert#has_size]] | Verifies that the current Array has a size of given value.|
 |[[contains|GdUnitArrayAssert#contains]] | Verifies that the current Array contains the given values, in any order.|
 |[[contains_exactly|GdUnitArrayAssert#contains_exactly]] | Verifies that the current Array contains exactly only the given values and nothing else, in same order.|
+|[[extract|GdUnitArrayAssert#extract]] | Extracts all values by given function name and optional arguments.|
+|[[extractv|GdUnitArrayAssert#extractv]] | Extracts all values by given extractor's.|
 
 
 ** assert_dict
