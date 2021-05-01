@@ -165,3 +165,79 @@ func assert_array(<current>).contains_exactly(<expected>) -> GdUnitArrayAssert
 	assert_array([1, 2, 3, 4, 5]).contains_exactly([1, 4, 3, 2, 5])
 ```
 #+END_QUOTE
+
+
+*** extract
+(beta-v0.9.3)
+
+Extracts all values by given function name and optional arguments into a new ArrayAssert. 
+If the elements not accessible by `func_name` the value is converted to `"n.a"`, expecting null values
+
+#+BEGIN_QUOTE
+``` python
+func assert_array(<current>).extract(<func_name>) -> GdUnitArrayAssert
+```
+``` python
+	# extracting only by function name "get_class"
+	assert_array([Reference.new(), 2, AStar.new(), auto_free(Node.new())])\
+		.extract("get_class")\
+		.contains_exactly(["Reference", "n.a.", "AStar", "Node"])
+	# extracting by a function name and arguments
+	assert_array([Reference.new(), 2, AStar.new(), auto_free(Node.new())])\
+		.extract("has_signal", ["tree_entered"])\
+		.contains_exactly([false, "n.a.", false, true])
+```
+#+END_QUOTE
+
+*** extractv
+(beta-v0.9.3)
+
+Extracts all values by given extractor's into a new ArrayAssert, a maximum of teen extractors currently supported.
+If the elements not extractable than the value is converted to `"n.a"`, expecting null values
+
+#+BEGIN_QUOTE
+``` python
+func assert_array(<current>).extractv(<extractor:GdUnitValueExtractor>, [extractor,extractor]) -> GdUnitArrayAssert
+```
+``` python
+# example object for extraction
+class TestObj:
+	var _name :String
+	var _value
+	var _x
+	
+	func _init(name :String, value, x = null):
+		_name = name
+		_value = value
+		_x = x
+	
+	func get_name() -> String:
+		return _name
+	
+	func get_value():
+		return _value
+	
+	func get_x():
+		return _x
+```
+``` python
+	# single extract
+	assert_array([1, false, 3.14, null, Color.aliceblue])\
+		.extractv(extr("get_class"))\
+		.contains_exactly(["n.a.", "n.a.", "n.a.", null, "n.a."])
+	# tuple of two
+	assert_array([TestObj.new("A", 10), TestObj.new("B", "foo"), Color.aliceblue, TestObj.new("C", 11)])\
+		.extractv(extr("get_name"), extr("get_value"))\
+		.contains_exactly([tuple("A", 10), tuple("B", "foo"), tuple("n.a.", "n.a."), tuple("C", 11)])
+	# tuple of three
+	assert_array([TestObj.new("A", 10), TestObj.new("B", "foo", "bar"), TestObj.new("C", 11, 42)])\
+		.extractv(extr("get_name"), extr("get_value"), extr("get_x"))\
+		.contains_exactly([tuple("A", 10, null), tuple("B", "foo", "bar"), tuple("C", 11, 42)])
+```
+GdUnit provides `extr` function to build a value extractor by given function name and optional arguments
+``` python
+	# Builds an extractor by given function name and optional arguments
+	static func extr(func_name :String, args := Array()) -> GdUnitValueExtractor:
+```
+To verify the extracted values you have to use `tuple` where can record two up to teen values 
+#+END_QUOTE
