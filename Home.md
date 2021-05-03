@@ -48,5 +48,5 @@ func test_example():
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you shall be licensed under the MIT license, without any additional terms or conditions.
 
 ## Contributors welcome!
-If you find bugs or have suggestions for improvement, feel free to open a isue!
+If you find bugs or have suggestions for improvement, feel free to open a issue!
 
