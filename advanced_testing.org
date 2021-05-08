@@ -1,7 +1,96 @@
 * Advanced Testing
+This section describes how to write tests using mock's and spy's and verify the interaction on them.
+
+For the examples, we use a simple class that implements a function `foo` that emits a signal based on an input value.
+
+The example code can be found here [[examples | https://github.com/MikeSchulze/gdUnit3/tree/master/examples]]
+
+#+BEGIN_QUOTE
+``` python
+class_name ExampleWithSignal
+extends Reference
+
+
+signal test_signal_a
+signal test_signal_b
+
+class FooFighter:
+	var _value :String
+	
+	func _init(value :String):
+		_value = value
+	
+	func fight() -> String:
+		return _value + " : " + "fight"
+
+func foo(arg :int) -> void:
+	if arg == 0:
+		emit_signal("test_signal_a", create_fighter("a").fight())
+	else:
+		emit_signal("test_signal_b", create_fighter("b").fight(), true)
+
+func create_fighter(value :String) -> FooFighter:
+	return FooFighter.new(value)
+```
+#+END_QUOTE
 
 ** Using Mock
+This example shows how to mock a class and test function interactions on it.
+
+You can find more detailed information about Mocks [[here |Mocking#mocking]]
+
+#+BEGIN_QUOTE
+``` python
+# GdUnit generated TestSuite
+class_name ExampleWithSignalTest
+extends GdUnitTestSuite
+
+# TestSuite generated from
+const __source = 'res://examples/mocking/src/ExampleWithSignal.gd'
+
+func test_foo_emits_test_signal_a() -> void:
+	# build a mock for class ExampleWithSignal and we using call real implementation
+	var mock :ExampleWithSignal = mock(ExampleWithSignal, CALL_REAL_FUNC)
+	
+	# we did not initially have any recorded interactions on this mock
+	verify_no_interactions(mock)
+	
+	# call function foo with value 0 
+	mock.foo(0)
+	# we expect a signal "test_signal_a" with argument "a : fight" is emited
+	verify(mock).emit_signal("test_signal_a", "a : fight")
+	# we also now the code calles 'create_fighter' with arg '"a"' to build the signal
+	# we can verify it by
+	verify(mock).create_fighter("a")
+	
+	# and we expect no signal "test_signal_b" is emited
+	# for simplify testing we use any() and any_bool() because we want to match 
+	# for all posible signal argument combinations
+	verify(mock, 0).emit_signal("test_signal_b", any(), any_bool())
+	# also 'create_fighter' with arg '"b"' is never called
+	verify(mock, 0).create_fighter("b")
+	# and we can also verify we have called `foo` with argument '0'
+	verify(mock).foo(0)
+	
+	
+	# now we want to test emit signal with an custom fighter
+	# so we have to 'override' the 'create_fighter' to return a custom value
+	# return a new FooFighter when 'create_fighter("a")' is called on the mock
+	do_return(ExampleWithSignal.FooFighter.new("my custom"))\
+		.on(mock)\
+		.create_fighter("a")
+	# call again function foo with value 0 
+	mock.foo(0)
+	# now we expect a signal "test_signal_a" with special mocked value is called
+	verify(mock, 1).emit_signal("test_signal_a", "my custom : fight")
+	
+	# Lastly, we want to make sure that we have no other interactions on this mock
+	verify_no_more_interactions(mock)
+```
+#+END_QUOTE
+
 
 ** Using Spy
+You can find more detailed information [[here |Spy#definition]]
 
 ** Spy on Scene
