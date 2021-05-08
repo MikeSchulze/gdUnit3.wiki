@@ -3,6 +3,8 @@
 
 #### [[Getting Started|Home#getting-started]]
 
+#### [[Advanced Testing|Home#advanced_testing]]
+
 #### [[Test Suite|TestSuite]]
 * [[definition|TestSuite#definition]]
 
