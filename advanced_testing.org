@@ -37,7 +37,7 @@ func create_fighter(value :String) -> FooFighter:
 ** Using Mock
 This example shows how to mock a class and test function interactions on it.
 
-You can find more detailed information about Mocks [[here |Mocking#mocking]]
+You can find more detailed information about using Mocks [[here |Mocking#mocking]]
 
 #+BEGIN_QUOTE
 ``` python
@@ -91,7 +91,7 @@ func test_foo_emits_test_signal_a() -> void:
 The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/mocking/test/ExampleWithSignalTest.gd]]
 
 ** Using Spy
-You can find more detailed information [[here |Spy#definition]]
+You can find more detailed information about using spys [[here |Spy#definition]]
 
 
 #+BEGIN_QUOTE
