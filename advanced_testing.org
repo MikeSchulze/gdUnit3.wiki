@@ -125,7 +125,7 @@ func test_foo_emits_test_signal_a() -> void:
 
 ```
 #+END_QUOTE
-The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/mocking/test/ExampleWithSignalTest.gd]]
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/SignalsTestExamples/test/ExampleMockWithSignalTest.gd]]
 
 ** Using Spy
 You can find more detailed information about using spys [[here |Spy#definition]]
@@ -168,8 +168,11 @@ func test_foo_emits_test_signal_a() -> void:
 	verify_no_more_interactions(spy_instance)
 ```
 #+END_QUOTE
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/SignalsTestExamples/test/ExampleSpyWithSignalTest.gd]]
 
 ** Test Scenes
+
+This example shows how to spy on a scene and test input events on it.
 #+BEGIN_QUOTE
 ``` python
 # GdUnit generated TestSuite
@@ -287,4 +290,7 @@ func test_game_menu_new_game_press_new():
 
 ```
 #+END_QUOTE
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/MenuDemo2D/test/GameSpyTest.gd]]
+
+
 *** Simulate on Scenes
