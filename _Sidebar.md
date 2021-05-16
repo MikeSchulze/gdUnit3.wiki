@@ -4,6 +4,10 @@
 #### [[Getting Started|Home#getting-started]]
 
 #### [[Advanced Testing|advanced_testing]]
+* [[Using Mocks|advanced_testing#using-mock]]
+* [[Using Spys|advanced_testing#using-spy]]
+* [[Testing a Scene|advanced_testing#test-scenes]]
+  * [[Simmulate|advanced_testing#simulate-on-scenes]]
 
 #### [[Test Suite|TestSuite]]
 * [[definition|TestSuite#definition]]
