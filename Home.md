@@ -32,8 +32,7 @@ GdUnit is a testing framework for Godot. GdUnit is important in the development 
 extends GdUnitTestSuite
 
 func test_example():
-	assert_str("This is a example message").has_length(25)
-	assert_str("This is a example message").starts_with("This is a ex")
+	assert_str("This is a example message").has_length(25).starts_with("This is a ex")
 ```
 
 ## Getting Started
