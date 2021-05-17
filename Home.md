@@ -1,8 +1,8 @@
 # GdUnit3 - Godot Unit Test Framework ![Godot v3.2](https://img.shields.io/badge/Godot-v3.2-%23478cbf?logo=godot-engine&logoColor=white)
 
 ***
-## GdUnit3 Beta Phase 
-## Please notice the plugin is still in beta phase and has current no acceptance to be bug free or complete
+## GdUnit3 V0.9.4-rc
+
  * You are welcome to test in and send me your feedback
  * You are welcome to suggest improvements
  * You are welcome to report bugs
