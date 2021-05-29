@@ -1,0 +1,111 @@
+*** is_equal
+Verifies that the current value is equal to the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_equal(<expected>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+  assert_vector3(Vector3(1.1, 1.2, 1.0)).is_equal(Vector3(1.1, 1.2, 1.0))
+  
+	# this assertion fails because part y of the vector 1.2 are not equal to 1.3
+  assert_vector3(Vector3(1.1, 1.2, 1.0)).is_equal(Vector3(1.1, 1.3, 1.0))
+```
+#+END_QUOTE
+
+*** is_not_equal
+Verifies that the current value is not equal to the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_not_equal(<expected>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+  assert_vector3(Vector3(1.1, 1.2, 1.0)).is_not_equal(Vector3(1.1, 1.3, 1.0))
+  
+	# this assertion fails because both vectors are equal
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_not_equal(Vector3(1.1, 1.2, 1.0))
+```
+#+END_QUOTE
+
+
+*** is_less
+Verifies that the current value is less than the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_less(<expected>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+ 	assert_vector3(Vector3.ZERO.is_less(Vector3.ONE)
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_less(Vector3(1.1, 1.3, 1.0))
+  
+	# this assertion fails because both vectors are equal
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_less(Vector3(1.1, 1.2, 1.0))
+```
+#+END_QUOTE
+
+
+*** is_less_equal
+Verifies that the current value is less than or equal the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_less_equal(<expected>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_less_equal(Vector3(1.1, 1.3, 1.0))
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_less_equal(Vector3(1.1, 1.2, 1.0))
+  
+	# this assertion fails because part y 1.3 is not less or equal to 1.2 
+	assert_vector3(Vector3(1.1, 1.3, 1.0)).is_less_equal(Vector3(1.1, 1.2, 1.0))
+```
+#+END_QUOTE
+
+*** is_greater
+Verifies that the current value is greater than the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_greater(<expected>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+	assert_vector3(Vector3(1.1, 1.3, 1.0)).is_greater(Vector3(1.1, 1.2, 1.0))
+  
+	# this assertion fails because both vectors are equal
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_greater(Vector3(1.1, 1.2, 1.0))
+```
+#+END_QUOTE
+
+*** is_greater_equal
+Verifies that the current value is greater than or equal the given one.
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_greater_equal(<expected>) -> GdUnitVector2Assert
+```
+``` python
+  # this assertion succeeds
+  assert_vector3(Vector3(1.1, 1.3, 1.0)).is_greater_equal(Vector3(1.1, 1.2, 1.0))
+  assert_vector3(Vector3(1.1, 1.2, 1.0)).is_greater_equal(Vector3(1.1, 1.2, 1.0))
+
+  # this assertion fails because part y  1.2 is less than 1.3
+  assert_vector3(Vector3(1.1, 1.2, 1.0)).is_greater_equal(Vector3(1.1, 1.3, 1.0))
+```
+#+END_QUOTE
+
+
+*** is_between
+Verifies that the current value is between the given boundaries (inclusive).
+#+BEGIN_QUOTE
+``` python
+func assert_vector3(<current>).is_between (<from>, <to>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_between(Vector3(1.1, 1.2, 1.0), Vector3(1.1, 1.3, 1.0))
+	assert_vector3(Vector3(1.1, 1.2, 1.0)).is_between(Vector3(1.1, 1.1, 1.0), Vector3(1.1, 1.3, 1.0))
+
+	# this assertion fail because the part y 1.2 is not between 1.0 and 1.1
+  assert_vector3(Vector3(1.1, 1.2, 1.0)).is_between (Vector3(1.1, 1.0, 1.0), Vector3(1.1, 1.1, 1.0))
+```
+#+END_QUOTE
