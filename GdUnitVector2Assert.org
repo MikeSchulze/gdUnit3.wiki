@@ -94,7 +94,7 @@ func assert_vector2(<current>).is_greater_equal(<expected>) -> GdUnitVector2Asse
 #+END_QUOTE
 
 
-*** is_between (older version /is_in_range/)
+*** is_between
 Verifies that the current value is between the given boundaries (inclusive).
 #+BEGIN_QUOTE
 ``` python
