@@ -218,18 +218,18 @@ func assert_int(<current>).is_not_in(<expected> :Array) -> GdUnitIntAssert
 #+END_QUOTE
 
 
-*** is_in_range
-Verifies that the current value is in range (from, to) inclusive from and to.
+*** is_between (older versions /is_in_range/ )
+Verifies that the current value is between the given boundaries (inclusive).
 #+BEGIN_QUOTE
 ``` python
-func assert_int(<current>).is_in_range(<from>, <to>) -> GdUnitIntAssert
+func assert_int(<current>).is_between (<from>, <to>) -> GdUnitIntAssert
 ```
 ``` python
 	# this assertion succeeds
-	assert_int(23).is_in_range(20, 30)
-        assert_int(23).is_in_range(23, 24)
+	assert_int(23).is_between (20, 30)
+        assert_int(23).is_between (23, 24)
 
-	# this assertion fail because the value is zero and not in range between 1 and 9
-	assert_int(0).is_in_range(1, 9)
+	# this assertion fail because the value is zero and not between 1 and 9
+	assert_int(0).is_between (1, 9)
 ```
 #+END_QUOTE
