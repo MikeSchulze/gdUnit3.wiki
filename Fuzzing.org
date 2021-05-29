@@ -51,6 +51,8 @@ For now GdUnit provides only this very small set of Fuzzer implementations and w
 |rangei(from, to) | Generates an random integer in a range form to |
 |eveni(from, to) | Generates an integer in a range form to that can be divided exactly by 2|
 |oddi(from, to) | Generates an integer in a range form to that cannot be divided exactly by 2 |
+|rangev2(from, to) | Generates an random Vector2 in a range form to  |
+|rangev3(from, to) | Generates an random Vector3 in a range form to  |
 
 
 ** Create Custom Fuzzer
