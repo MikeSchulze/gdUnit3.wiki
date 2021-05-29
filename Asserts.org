@@ -40,6 +40,8 @@ For more details about Build-In types click here
 
 *** Engine Build-In Type Asserts
 |Type|Assert|
+|[[assert_vector2|Asserts#assert_vector2]] | Vector2|
+|[[assert_vector3|Asserts#assert_vector3]] | Vector3|
 |[[assert_object|Asserts#assert_object]] | Object|
 |[[assert_file|Asserts#assert_file]] | File|
 
