@@ -81,8 +81,10 @@ An assertion tool to verify integer values.
 |[[is_not_zero|GdUnitIntAssert#is_not_zero]] | Verifies that the current value is not equal to zero.|
 |[[is_in|GdUnitIntAssert#is_in]]| Verifies that the current value is in the given set of values.|
 |[[is_not_in|GdUnitIntAssert#is_not_in]]| Verifies that the current value is not in the given set of values.|
+Deprecated and replaced on v0.9.5-rc with is_between
 |[[is_in_range|GdUnitIntAssert#is_in_range]]| Verifies that the current value is in range (from, to) inclusive from and to.|
-
+since v0.9.5-rc
+|[[is_between|GdUnitIntAssert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
 
 
 ** assert_float
@@ -103,7 +105,10 @@ An assertion tool to verify float values.
 |[[is_not_zero|GdUnitFloatAssert#is_not_zero]] | Verifies that the current value is not equal to zero.|
 |[[is_in|GdUnitFloatAssert#is_in]] | Verifies that the current value is in the given set of values.|
 |[[is_not_in|GdUnitFloatAssert#is_not_in]] | Verifies that the current value is not in the given set of values.|
+Deprecated and replaced on v0.9.5-rc with is_between
 |[[is_in_range|GdUnitFloatAssert#is_in_range]] | Verifies that the current value is in range (from, to) inclusive from and to.|
+since v0.9.5-rc
+|[[is_between|GdUnitFloatAssert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
 
 
 ** assert_str
@@ -126,6 +131,41 @@ An assertion tool to verify String values.
 |[[ends_with|GdUnitStringAssert#ends_with]] | Verifies that the current String ends with the given suffix.|
 |[[has_length|GdUnitStringAssert#has_length]] | Verifies that the current String has the expected length by used comparator.|
 
+
+** assert_vector2
+/GdUnitVector2Assert/
+
+*Since v0.9.5-rc*
+An assertion tool to verify Vector2 values.
+
+|Function|Description|
+|[[is_equal|GdUnitVector2Assert#is_equal]] | Verifies that the current value is equal to the given one.|
+|[[is_not_equal|GdUnitVector2Assert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
+|[[is_equal_approx|GdUnitVector2Assert#is_equal_approx]] | Verifies that the current and expected value are approximately equal.|
+|[[is_less|GdUnitVector2Assert#is_less]] | Verifies that the current value is less than the given one.|
+|[[is_less_equal|GdUnitVector2Assert#is_less_equal]] | Verifies that the current value is less than or equal the given one.|
+|[[is_greater|GdUnitVector2Assert#is_greater]] | Verifies that the current value is greater than the given one.|
+|[[is_greater_equal|GdUnitVector2Assert#is_greater_equal]] | Verifies that the current value is greater than or equal the given one.|
+|[[is_between|GdUnitVector2Assert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
+|[[is_not_between|GdUnitVector3Assert#is_not_between]] | Verifies that the current value is not between the given boundaries (inclusive).|
+
+
+** assert_vector3
+/GdUnitVector3Assert/
+
+*Since v0.9.5-rc*
+An assertion tool to verify Vector3 values.
+
+|Function|Description|
+|[[is_equal|GdUnitVector3Assert#is_equal]] | Verifies that the current value is equal to the given one.|
+|[[is_not_equal|GdUnitVector3Assert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
+|[[is_equal_approx|GdUnitVector3Assert#is_equal_approx]] | Verifies that the current and expected value are approximately equal.|
+|[[is_less|GdUnitVector3Assert#is_less]] | Verifies that the current value is less than the given one.|
+|[[is_less_equal|GdUnitVector3Assert#is_less_equal]] | Verifies that the current value is less than or equal the given one.|
+|[[is_greater|GdUnitVector3Assert#is_greater]] | Verifies that the current value is greater than the given one.|
+|[[is_greater_equal|GdUnitVector3Assert#is_greater_equal]] | Verifies that the current value is greater than or equal the given one.|
+|[[is_between|GdUnitVector3Assert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
+|[[is_not_between|GdUnitVector3Assert#is_not_between]] | Verifies that the current value is not between the given boundaries (inclusive).|
 
 ** assert_array
 /GdUnitArrayAssert/
