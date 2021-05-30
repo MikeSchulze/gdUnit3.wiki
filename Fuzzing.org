@@ -1,6 +1,5 @@
 * Fuzzing
 
-* This is currently a prototype and is continuously being improved
 
 ** Definition
 Fuzz Testing or Fuzzing is a software testing technique of putting invalid or random data called FUZZ into software system to discover coding errors and security loopholes. The purpose of fuzz testing is inserting data using automated or semi-automated techniques and testing the system for various exceptions like system crashing or failure of built-in code, etc.
