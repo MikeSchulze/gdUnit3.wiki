@@ -5,7 +5,13 @@
 Fuzz Testing or Fuzzing is a software testing technique of putting invalid or random data called FUZZ into software system to discover coding errors and security loopholes. The purpose of fuzz testing is inserting data using automated or semi-automated techniques and testing the system for various exceptions like system crashing or failure of built-in code, etc.
 
 ** Using Fuzzers
-To use a fuzzer you only need to extend you test by the argument 'fuzzer = <Fuzzer>'.
+To use a fuzzer you only need to extend you test by the argument 'fuzzer = <Fuzzer>'. 
+
+*since v0.9.5-rc* 
+
+The fuzzer argument name must always start with a prefix `fuzzer`, allowed pattern is <fuzzer>['_', 'a-z', 'A_Z', '0-9'].
+
+e.g.  fuzzer_a=myFuzzer(), fuzzerFoo=myFuzzer()
 
 If your test is configured with an fuzzer argument it will be now iterate multiple times with an new value given by the fuzzer implementation.
 
@@ -19,6 +25,14 @@ Here an example to use a fuzzer where produces random values in a range from -23
 ``` python
 func test_fuzzer_inject_value(fuzzer := Fuzzers.random_rangei(-23, 22), fuzzer_iterations = 100):
 	assert_int(fuzzer.next_value()).is_in_range(-23, 22)
+```
+
+*since v0.9.5 multiple fuzzers allowed*
+``` python
+func test_fuzzer_inject_value(fuzzer_a := Fuzzers.random_rangei(-23, 22), fuzzer_b := Fuzzers.random_rangei(0, 42), fuzzer_iterations = 100):
+	assert_int(fuzzer_a.next_value()).is_in_range(-23, 22)
+	assert_int(fuzzer_b.next_value()).is_in_range(-23, 22)
+
 ```
 
 #+END_QUOTE
@@ -50,6 +64,7 @@ For now GdUnit provides only this very small set of Fuzzer implementations and w
 |rangei(from, to) | Generates an random integer in a range form to |
 |eveni(from, to) | Generates an integer in a range form to that can be divided exactly by 2|
 |oddi(from, to) | Generates an integer in a range form to that cannot be divided exactly by 2 |
+since v0.9.5
 |rangev2(from, to) | Generates an random Vector2 in a range form to  |
 |rangev3(from, to) | Generates an random Vector3 in a range form to  |
 
