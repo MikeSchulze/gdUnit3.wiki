@@ -4,7 +4,7 @@
 #### [[Getting Started|Home#getting-started]]
 
 #### [[Advanced Testing|advanced_testing]]
-* [[Control Test Execution Time|advanced_testing#control-of-the-test-execution-time]]
+* [[Control Test Execution Time|advanced_testing#control-test-execution-time]]
 * [[Using Mocks|advanced_testing#using-mock]]
 * [[Using Spys|advanced_testing#using-spy]]
 * [[Testing a Scene|advanced_testing#test-scenes]]
