@@ -165,7 +165,7 @@ An assertion tool to verify Vector2 values.
 |[[is_greater|GdUnitVector2Assert#is_greater]] | Verifies that the current value is greater than the given one.|
 |[[is_greater_equal|GdUnitVector2Assert#is_greater_equal]] | Verifies that the current value is greater than or equal the given one.|
 |[[is_between|GdUnitVector2Assert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
-|[[is_not_between|GdUnitVector3Assert#is_not_between]] | Verifies that the current value is not between the given boundaries (inclusive).|
+|[[is_not_between|GdUnitVector2Assert#is_not_between]] | Verifies that the current value is not between the given boundaries (inclusive).|
 
 
 ** assert_vector3
