@@ -36,35 +36,35 @@ Example of using the argument matcher on a mock
 
 GdUnit offers a number of argument matchers with which you can verify the behavior of function calls with an argument according to a certain type.
 |Argument Matcher|Description|
-|[[any()|ArgumentMatcher#any]] | Argument matcher to match any argument|
-|[[any_bool()|ArgumentMatcher#any_bool]] | Argument matcher to match any boolean value|
-|[[any_int()|ArgumentMatcher#any_int]] | Argument matcher to match any integer value|
-|[[any_float()|ArgumentMatcher#any_float]] | Argument matcher to match any float value|
-|[[any_string()|ArgumentMatcher#any_string]] | Argument matcher to match any string value|
-|[[any_class(class)|ArgumentMatcher#any_class]] | Argument matcher to match any instance of given class|
+|any() | Argument matcher to match any argument|
+|any_bool() | Argument matcher to match any boolean value|
+|any_int() | Argument matcher to match any integer value|
+|any_float() | Argument matcher to match any float value|
+|any_string() | Argument matcher to match any string value|
+|any_class(class) | Argument matcher to match any instance of given class|
 (since GdUnit3 v0.9.3)
-|[[any_color()|ArgumentMatcher#any_color]] | Argument matcher to match any Color value|
-|[[any_vector2()|ArgumentMatcher#any_vector2]] | Argument matcher to match any Vector2 value|
-|[[any_vector3()|ArgumentMatcher#any_vector3]] | Argument matcher to match any Vector3 value|
-|[[any_rect2()|ArgumentMatcher#any_rect2]] | Argument matcher to match any Rect2 value|
-|[[any_plane()|ArgumentMatcher#any_plane]] | Argument matcher to match any Plane value|
-|[[any_quat()|ArgumentMatcher#any_quat]] | Argument matcher to match any Quat value|
-|[[any_aabb()|ArgumentMatcher#any_aabb]] | Argument matcher to match any AABB value|
-|[[any_basis()|ArgumentMatcher#any_basis]] | Argument matcher to match any Basis value|
-|[[any_transform()|ArgumentMatcher#any_transform]] | Argument matcher to match any Transform value|
-|[[any_transform_2d()|ArgumentMatcher#any_transform_2d]] | Argument matcher to match any Transform2D value|
-|[[any_node_path()|ArgumentMatcher#any_node_path]] | Argument matcher to match any NodePath value|
-|[[any_rid()|ArgumentMatcher#any_rid]] | Argument matcher to match any RID value|
-|[[any_object()|ArgumentMatcher#any_object]] | Argument matcher to match any Object value|
-|[[any_dictionary()|ArgumentMatcher#any_dictionary]] | Argument matcher to match any Dictionary value|
-|[[any_array()|ArgumentMatcher#any_array]] | Argument matcher to match any Array value|
-|[[any_pool_byte_array()|ArgumentMatcher#any_pool_byte_array]] | Argument matcher to match any PoolByteArray value|
-|[[any_pool_int_array()|ArgumentMatcher#any_pool_int_array]] | Argument matcher to match any PoolIntArray value|
-|[[any_pool_float_array()|ArgumentMatcher#any_pool_float_array]] | Argument matcher to match any PoolRealArray value|
-|[[any_pool_string_array()|ArgumentMatcher#any_pool_string_array]] | Argument matcher to match any PoolStringArray value|
-|[[any_pool_vector2_array()|ArgumentMatcher#any_pool_vector2_array]] | Argument matcher to match any PoolVector2Array value|
-|[[any_pool_vector3_array()|ArgumentMatcher#any_pool_vector3_array]] | Argument matcher to match any PoolVector3Array value|
-|[[any_pool_color_array()|ArgumentMatcher#any_pool_color_array]] | Argument matcher to match any PoolColorArray value|
+|any_color() | Argument matcher to match any Color value|
+|any_vector2() | Argument matcher to match any Vector2 value|
+|any_vector3() | Argument matcher to match any Vector3 value|
+|any_rect2() | Argument matcher to match any Rect2 value|
+|any_plane() | Argument matcher to match any Plane value|
+|any_quat() | Argument matcher to match any Quat value|
+|any_aabb() | Argument matcher to match any AABB value|
+|any_basis() | Argument matcher to match any Basis value|
+|any_transform() | Argument matcher to match any Transform value|
+|any_transform_2d() | Argument matcher to match any Transform2D value|
+|any_node_path() | Argument matcher to match any NodePath value|
+|any_rid() | Argument matcher to match any RID value|
+|any_object() | Argument matcher to match any Object value|
+|any_dictionary() | Argument matcher to match any Dictionary value|
+|any_array() | Argument matcher to match any Array value|
+|any_pool_byte_array() | Argument matcher to match any PoolByteArray value|
+|any_pool_int_array() | Argument matcher to match any PoolIntArray value|
+|any_pool_float_array() | Argument matcher to match any PoolRealArray value|
+|any_pool_string_array() | Argument matcher to match any PoolStringArray value|
+|any_pool_vector2_array() | Argument matcher to match any PoolVector2Array value|
+|any_pool_vector3_array() | Argument matcher to match any PoolVector3Array value|
+|any_pool_color_array() | Argument matcher to match any PoolColorArray value|
 
 ** Custom Argument Matcher
 You can also just write your own argument matcher if it necessary. You can do this by extend from class *GdUnitArgumentMatcher* and implement the *is_match* function.
