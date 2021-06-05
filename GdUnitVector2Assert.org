@@ -125,3 +125,19 @@ func assert_vector2(<current>).is_between (<from>, <to>) -> GdUnitVector2Assert
   assert_vector2(Vector2(1.1, 1.2)).is_between (Vector2(1.1, 1.0), Vector2(1.1, 1.1))
 ```
 #+END_QUOTE
+
+
+*** is_not_between
+Verifies that the current value is not between the given boundaries (inclusive).
+#+BEGIN_QUOTE
+``` python
+func assert_vector2(<current>).is_not_between(<from>, <to>) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+	assert_vector2(Vector2(1.0, 1.0)).is_not_between(Vector2(1.1, 1.0), Vector2(2.0, 1.0))
+
+	# this assertion fail because the vector is between
+	assert_vector2(Vector2(1.0, 1.0)).is_not_between(Vector2(1.0, 1.0), Vector2(2.0, 1.0))
+```
+#+END_QUOTE
