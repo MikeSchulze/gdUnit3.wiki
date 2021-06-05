@@ -1,6 +1,5 @@
 * Advanced Testing
 This section describes how to write tests using mock's and spy's and verify the interaction on them.
-
 For the examples, we use a simple class that implements a function `foo` that emits a signal based on an input value.
 
 The example code can be found here [[examples | https://github.com/MikeSchulze/gdUnit3/tree/master/examples]]
@@ -33,6 +32,18 @@ func create_fighter(value :String) -> FooFighter:
 	return FooFighter.new(value)
 ```
 #+END_QUOTE
+
+** Control of the test execution time
+The maximum execution time for a test case is set to a maximum runtime of 5 minutes by default. If a test runs longer than 5 minutes, the test is aborted by a timeout error.
+You can change the default timeout under *GdUnit Setting* or, if you wish, set the timeout for a test separately.
+#+BEGIN_QUOTE
+``` python
+# configure the test with a timeout of 2s
+func test_foo(timeout=2000):
+ ...
+```
+#+END_QUOTE
+
 
 ** Using Mock
 This example shows how to mock a class and test function interactions on it.
