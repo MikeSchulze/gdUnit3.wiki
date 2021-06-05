@@ -45,6 +45,24 @@ func test_foo(timeout=2000):
 #+END_QUOTE
 
 
+** Custom Failure Report
+Sometimes you want to have custom failure messages to get a clearer picture of the failure.
+
+You can achive this by simple using 'override_failure_message(<failure message>)'.
+#+BEGIN_QUOTE
+
+This test will fail with a custom failure message
+``` python
+func test_override_failure_message() -> void:
+	assert_str("This is a test")\
+		.override_failure_message("Expecting: failure in end with 100")\
+		.is_equal("Error 100")
+```
+
+#+END_QUOTE
+
+
+
 ** Using Mock
 This example shows how to mock a class and test function interactions on it.
 
