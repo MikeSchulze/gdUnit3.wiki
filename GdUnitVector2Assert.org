@@ -29,6 +29,22 @@ func assert_vector2(<current>).is_not_equal(<expected>) -> GdUnitVector2Assert
 #+END_QUOTE
 
 
+*** is_equal_approx
+Verifies that the current and expected value are approximately equal.
+#+BEGIN_QUOTE
+``` python
+func assert_vector2(<current>).is_equal_approx(expected, approx) -> GdUnitVector2Assert
+```
+``` python
+	# this assertion succeeds
+	assert_vector2(Vector2(0.996, 0.996)).is_equal_approx(Vector2.ONE, Vector2(0.004, 0.004))
+
+	# this will fail because the vector is out of approximated range
+	assert_vector2(Vector2(1.005, 1)).is_equal_approx(Vector2.ONE, Vector2(0.004, 0.004))
+```
+#+END_QUOTE
+
+
 *** is_less
 Verifies that the current value is less than the given one.
 #+BEGIN_QUOTE
