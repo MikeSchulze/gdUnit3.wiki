@@ -5,6 +5,7 @@
 
 #### [[Advanced Testing|advanced_testing]]
 * [[Control Test Execution Time|advanced_testing#control-test-execution-time]]
+* [[Custom Failure Reports|advanced_testing#custom-failure-report]]
 * [[Using Mocks|advanced_testing#using-mock]]
 * [[Using Spys|advanced_testing#using-spy]]
 * [[Testing a Scene|advanced_testing#test-scenes]]
