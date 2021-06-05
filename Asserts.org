@@ -8,12 +8,12 @@ Examples of assertions:
 assert_that(person.name()).is_equal("Hoschi")
 assert_that(person.age()).is_equal(42)
 
-# using typed assert
+# using type save assert
 assert_str(person.address()).starts_with("Route 66") \
     .ends_with("USA.") \
     .not_contains("Santa")
 
-# using typed assert
+# using type save assert
 assert_arr(person.childrens()).has_size(4) \
    .contains(["Max", "Moriz"]) \
    .not_contains(["Luzi"])
@@ -46,6 +46,12 @@ For more details about Build-In types click here
 |[[assert_file|Asserts#assert_file]] | File|
 
 *** The Common Assert
+Can be used for all types, gives you access to the basic test functions of GdUnitAssert.
+
+You should only use this assert type if you don't know the type you want to test.
+
+I recommend to always use the type-safe assert type such as *assert_str* to test for a string.
+
 |Assert|Type|
 |[[assert_that|Asserts#assert_that]]| auto typing|
 
@@ -56,6 +62,8 @@ For more details about Build-In types click here
 An assertion tool to verify boolean values.
 
 |Function|Description|
+|[[is_null|GdUnitBoolAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitBoolAssert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitBoolAssert#is_equal]]| Verifies that the current value is equal to the given one.|
 |[[is_not_equal|GdUnitBoolAssert#is_not_equal]]| Verifies that the current value is not equal to the given one.|
 |[[is_true|GdUnitBoolAssert#is_true]] | Verifies that the current value is true.|
@@ -69,6 +77,8 @@ An assertion tool to verify boolean values.
 An assertion tool to verify integer values.
 
 |Function|Description|
+|[[is_null|GdUnitIntAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitIntAssert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitIntAssert#is_equal]]| Verifies that the current value is equal to the given one.|
 |[[is_not_equal|GdUnitIntAssert#is_not_equal]]| Verifies that the current value is not equal to the given one.|
 |[[is_less|GdUnitIntAssert#is_less]]| Verifies that the current value is less than the given one.|
@@ -95,6 +105,8 @@ since v0.9.5-rc
 An assertion tool to verify float values.
 
 |Function|Description|
+|[[is_null|GdUnitFloatAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitFloatAssert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitFloatAssert#is_equal]] | Verifies that the current value is equal to the given one.|
 |[[is_not_equal|GdUnitFloatAssert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
 |[[is_less|GdUnitFloatAssert#is_less]] | Verifies that the current value is less than the given one.|
@@ -119,6 +131,8 @@ since v0.9.5-rc
 An assertion tool to verify String values.
 
 |Function|Description|
+|[[is_null|GdUnitStringAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitStringAssert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitStringAssert#is_equal]] | Verifies that the current String is equal to the given one.|
 |[[is_equal_ignoring_case|GdUnitStringAssert#is_equal_ignoring_case]] | Verifies that the current String is equal to the given one, ignoring case considerations.|
 |[[is_not_equal|GdUnitStringAssert#is_not_equal]] | Verifies that the current String is not equal to the given one.|
@@ -141,6 +155,8 @@ An assertion tool to verify String values.
 An assertion tool to verify Vector2 values.
 
 |Function|Description|
+|[[is_null|GdUnitVector2Assert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitVector2Assert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitVector2Assert#is_equal]] | Verifies that the current value is equal to the given one.|
 |[[is_not_equal|GdUnitVector2Assert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
 |[[is_equal_approx|GdUnitVector2Assert#is_equal_approx]] | Verifies that the current and expected value are approximately equal.|
@@ -159,6 +175,8 @@ An assertion tool to verify Vector2 values.
 An assertion tool to verify Vector3 values.
 
 |Function|Description|
+|[[is_null|GdUnitVector3Assert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitVector3Assert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitVector3Assert#is_equal]] | Verifies that the current value is equal to the given one.|
 |[[is_not_equal|GdUnitVector3Assert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
 |[[is_equal_approx|GdUnitVector3Assert#is_equal_approx]] | Verifies that the current and expected value are approximately equal.|
@@ -215,10 +233,10 @@ An assertion tool to verify dictionaries.
 An assertion tool to verify Objects.
 
 |Function|Description|
-|[[is_equal|GdUnitObjectAssert#is_equal]]| Verifies that the current value is equal to expected one.|
-|[[is_not_equal|GdUnitObjectAssert#is_not_equal]]| Verifies that the current value is not equal to expected one.|
 |[[is_null|GdUnitObjectAssert#is_null]]| Verifies that the current value is null.|
 |[[is_not_null|GdUnitObjectAssert#is_not_null]]| Verifies that the current value is not null.|
+|[[is_equal|GdUnitObjectAssert#is_equal]]| Verifies that the current value is equal to expected one.|
+|[[is_not_equal|GdUnitObjectAssert#is_not_equal]]| Verifies that the current value is not equal to expected one.|
 |[[is_same|GdUnitObjectAssert#is_same]]| Verifies that the current value is the same as the given one.|
 |[[is_not_same|GdUnitObjectAssert#is_not_same]]| Verifies that the current value is not the same as the given one.|
 |[[is_instanceof|GdUnitObjectAssert#is_instanceof]]| Verifies that the current value is an instance of the given type.|
@@ -254,14 +272,12 @@ The assert_that is usefull if you not now about the type you want to test. You c
 /GdUnitAssert/
 |Function|Description|
 |test_fail()|Let the test fail|
+|[[is_null|Asserts#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|Asserts#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|Asserts#is_equal]] | Verifies that the current value is equal to the given one.|
 |[[is_not_equal|Asserts#is_not_equal]] | Verifies that the current value is not equal to the given one.|
-|[[is_null|Asserts#is_null]] | Verifies that the current value is null.|
-|[[is_not_null|Asserts#is_not_null]] | Verifies that the current value is not null.|
-|is_same ||
-|is_not_same ||
-|is_instanceof ||
-|has_error_message ||
-|as_error_message ||
-|with_error_info ||
+|[[has_failure_message|Asserts#has_failure_message]] | Verifies the failure message is equal to expected one.|
+|[[starts_with_failure_message|Asserts#starts_with_failure_message]] | Verifies that the failure starts with the given prefix.|
+|[[override_failure_message|Asserts#override_failure_message]]| Overrides the default failure message by given custom message. |
+
 
