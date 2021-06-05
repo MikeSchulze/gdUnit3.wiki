@@ -33,7 +33,7 @@ func create_fighter(value :String) -> FooFighter:
 ```
 #+END_QUOTE
 
-** Control of the test execution time
+** Control Test Execution Time
 The maximum execution time for a test case is set to a maximum runtime of 5 minutes by default. If a test runs longer than 5 minutes, the test is aborted by a timeout error.
 You can change the default timeout under *GdUnit Setting* or, if you wish, set the timeout for a test separately.
 #+BEGIN_QUOTE
