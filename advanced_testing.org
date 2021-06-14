@@ -2,7 +2,7 @@
 This section describes how to write tests using mock's and spy's and verify the interaction on them.
 For the examples, we use a simple class that implements a function `foo` that emits a signal based on an input value.
 
-The example code can be found here [[examples | https://github.com/MikeSchulze/gdUnit3/tree/master/examples]]
+The example code can be found here [[examples | https://github.com/MikeSchulze/gdUnit3/tree/master/gdUnit3-examples]]
 
 #+BEGIN_QUOTE
 ``` python
@@ -46,7 +46,7 @@ class_name ExampleMockWithSignalTest
 extends GdUnitTestSuite
 
 # TestSuite generated from
-const __source = 'res://examples/mocking/src/ExampleWithSignal.gd'
+const __source = 'res://gdUnit3-examples/mocking/src/ExampleWithSignal.gd'
 
 func test_mock_default_mode() -> void:
 	# build a mock for class ExampleWithSignal (default mode RETURN_DEFAULTS)
@@ -125,7 +125,7 @@ func test_foo_emits_test_signal_a() -> void:
 
 ```
 #+END_QUOTE
-The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/SignalsTestExamples/test/ExampleMockWithSignalTest.gd]]
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/SignalsTestExamples/test/ExampleMockWithSignalTest.gd]]
 
 ** Using Spy
 You can find more detailed information about using spys [[here |Spy#definition]]
@@ -138,7 +138,7 @@ class_name ExampleSpyWithSignalTest
 extends GdUnitTestSuite
 
 # TestSuite generated from
-const __source = 'res://examples/mocking/src/ExampleWithSignal.gd'
+const __source = 'res://gdUnit3-examples/mocking/src/ExampleWithSignal.gd'
 
 func test_foo_emits_test_signal_a() -> void:
 	# build a spy_instance from the ExampleWithSignal instance
@@ -168,7 +168,7 @@ func test_foo_emits_test_signal_a() -> void:
 	verify_no_more_interactions(spy_instance)
 ```
 #+END_QUOTE
-The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/SignalsTestExamples/test/ExampleSpyWithSignalTest.gd]]
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/SignalsTestExamples/test/ExampleSpyWithSignalTest.gd]]
 
 ** Test Scenes
 
@@ -180,7 +180,7 @@ class_name GameSpyTest
 extends GdUnitTestSuite
 
 # TestSuite generated from
-const __source = 'res://examples/MenuDemo2D/src/Game.gd'
+const __source = 'res://gdUnit3-examples/MenuDemo2D/src/Game.gd'
 
 # enable only for visualisize the spy_scene steps
 var _debug_wait = false
@@ -189,7 +189,7 @@ var spy_scene
 
 func before():
 	# using 'before()' to create only once the spy_scene at beginning of test suite run
-	var scene_instance = load("res://examples/MenuDemo2D/src/Game.tscn").instance()
+	var scene_instance = load("res://gdUnit3-examples/MenuDemo2D/src/Game.tscn").instance()
 	# create a spy on this spy_scene instance
 	spy_scene = spy(scene_instance)
 
@@ -290,7 +290,7 @@ func test_game_menu_new_game_press_new():
 
 ```
 #+END_QUOTE
-The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/examples/MenuDemo2D/test/GameSpyTest.gd]]
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/MenuDemo2D/test/GameSpyTest.gd]]
 
 
 *** Simulate on Scenes
