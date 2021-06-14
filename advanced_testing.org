@@ -2,7 +2,7 @@
 This section describes how to write tests using mock's and spy's and verify the interaction on them.
 For the examples, we use a simple class that implements a function `foo` that emits a signal based on an input value.
 
-The example code can be found [[here | https://github.com/MikeSchulze/gdUnit3/tree/master/gdUnit3-examples]]
+The example code can be find [[here | https://github.com/MikeSchulze/gdUnit3/tree/master/gdUnit3-examples]]
 
 #+BEGIN_QUOTE
 ``` python
