@@ -1,7 +1,7 @@
 # GdUnit3 - Godot Unit Test Framework ![Godot v3.2](https://img.shields.io/badge/Godot-v3.2-%23478cbf?logo=godot-engine&logoColor=white)
 
 ***
-## GdUnit3 V0.9.6-rc
+## GdUnit3 V0.7.6-rc
 
  * You are welcome to test in and send me your feedback
  * You are welcome to suggest improvements
