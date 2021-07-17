@@ -293,8 +293,29 @@ func test_game_menu_new_game_press_new():
 The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/MenuDemo2D/test/GameSpyTest.gd]]
 
 
-*** Simulate on Scenes
--- coming next --
+*** Simmulate Scene Processing
+
+With the scene runner you can test the scene processed like at runtime.
+The runner provides two functions to simmulate the scene processing.
+
+
+#+BEGIN_QUOTE
+Simulates scene processing for a certain number of frames by given delta peer frame
+This test will fail with a custom failure message
+``` python
+func simulate(frames: int, delta_peer_frame :float) -> GdUnitSceneRunner:
+```
+#+END_QUOTE
+
+
+#+BEGIN_QUOTE
+# Simulates scene processing until the given signal is emited by the scene
+This test will fail with a custom failure message
+``` python
+func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
+```
+#+END_QUOTE
+
 
 ** Control Test Execution Time
 The maximum execution time for a test case is set to a maximum runtime of 5 minutes by default. If a test runs longer than 5 minutes, the test is aborted by a timeout error.
