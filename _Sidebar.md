@@ -54,6 +54,21 @@
 * [[iteration|Fuzzing#configure-fuzzer-iterations]]
 * [[seed|Fuzzing#setting-fuzzer-seed]]
 
+#### [[Scene Runner|SceneRunner]]
+* [[definition|SceneRunner#definition]]
+* [[set_mouse_pos|SceneRunner#set_mouse_pos]]
+* [[maximize_view|SceneRunner#maximize_view]]
+* [[simulate_key_pressed|SceneRunner#simulate_key_pressed]]
+* [[simulate_key_press|SceneRunner#simulate_key_press]]
+* [[simulate_key_release|SceneRunner#simulate_key_release]]
+* [[simulate_mouse_move|SceneRunner#simulate_mouse_move]]
+* [[simulate_mouse_button_pressed|SceneRunner#simulate_mouse_button_pressed]]
+* [[simulate_mouse_button_press|SceneRunner#simulate_mouse_button_press]]
+* [[simulate_mouse_button_release|SceneRunner#simulate_mouse_button_release]]
+* [[simulate|SceneRunner#simulate]]
+* [[simulate_until_signal|SceneRunner#simulate_until_signal]]
+
+
 ### [[Tools & Montitoring|Tools]]
 #### [[Command Line Tool]]
 * [[how to use|Command-Line-Tool#how-to-use]]
