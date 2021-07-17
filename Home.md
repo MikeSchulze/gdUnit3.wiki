@@ -1,7 +1,7 @@
 # GdUnit3 - Godot Unit Test Framework ![Godot v3.2](https://img.shields.io/badge/Godot-v3.2-%23478cbf?logo=godot-engine&logoColor=white)
 
 ***
-## GdUnit3 V0.7.6-rc
+## GdUnit3 V1.0.0 First production-ready Version
 
  * You are welcome to test in and send me your feedback
  * You are welcome to suggest improvements
@@ -23,7 +23,11 @@ GdUnit is a testing framework for Godot. GdUnit is important in the development 
 * Mocking a class to simulate the implementation which you define the output of certain function
 * Spy on a instance to verify that a function has been called with certain parameters.
 * Mock or Spy on a Scene 
-* Scene runner to simulate interactions on a scene (Input events like mouse and/or keyboard)
+* Provides a scene runner to simulate interactions on a scene 
+  * Simmulate by Input events like mouse and/or keyboard
+  * Simulate scene processing by a certain number of frames
+  * Simmulate scene proccessing by waiting for a specific signal
+* Update Notifier to install latest version from GitHub
 * Command Line Tool [[Command-Line-Tool]]
 
 
