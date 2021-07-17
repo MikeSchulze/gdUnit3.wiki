@@ -9,7 +9,8 @@
 * [[Using Mocks|advanced_testing#using-mock]]
 * [[Using Spys|advanced_testing#using-spy]]
 * [[Testing a Scene|advanced_testing#test-scenes]]
-  * [[Simulate|advanced_testing#simulate-on-scenes]]
+  * [[Simulate|advanced_testing#simulate-scene-processing]]
+
 
 #### [[Test Suite|TestSuite]]
 * [[definition|TestSuite#definition]]
