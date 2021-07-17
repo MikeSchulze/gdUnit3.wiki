@@ -293,7 +293,7 @@ func test_game_menu_new_game_press_new():
 The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/MenuDemo2D/test/GameSpyTest.gd]]
 
 
-*** Simmulate Scene Processing
+*** Simulate Scene Processing
 
 With the scene runner you can test the scene processed like at runtime.
 The runner provides two functions to simmulate the scene processing.
@@ -315,6 +315,8 @@ This test will fail with a custom failure message
 func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
 ```
 #+END_QUOTE
+
+The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/RoomDemo3D/test/rooms/RoomWithDoorTest.gd]]
 
 
 ** Control Test Execution Time
