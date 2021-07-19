@@ -63,3 +63,38 @@ func simulate_key_press(key_code :int, shift :bool = false, control := false) ->
 	runner.simulate_key_press(KEY_C, false, true)
 ```
 #+END_QUOTE
+
+*** simulate_key_release
+Simulates that a key has been released
+- key_code : the key code e.g. 'KEY_ENTER'
+- shift : false by default set to true if simmulate shift is press
+- control : false by default set to true if simmulate control is press
+#+BEGIN_QUOTE
+``` python
+func simulate_key_release(key_code :int, shift :bool = false, control := false) -> GdUnitSceneRunner:
+```
+``` python
+	# simulate a enter key is released
+	runner.simulate_key_release(KEY_ENTER)
+
+	# simulates key combination ctrl+C is released
+	runner.simulate_key_release(KEY_C, false, true)
+```
+#+END_QUOTE
+
+*** simulate_mouse_move
+Simulates a mouse moved to relative position by given speed
+- relative: The mouse position relative to the previous position (position at the last frame).
+- speed : The mouse speed in pixels per second.‚
+#+BEGIN_QUOTE
+``` python
+func simulate_mouse_move(relative :Vector2, speed :Vector2 = Vector2.ONE) -> GdUnitSceneRunner:
+```
+``` python
+	# set mouse pos to a inital position
+	runner.set_mouse_pos(Vector2(160, 20))
+
+	# simulates a mouse move to final position 200,40
+	runner.simulate_mouse_move(Vector2(200, 40))
+```
+#+END_QUOTE
