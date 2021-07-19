@@ -40,6 +40,9 @@ func simulate_key_pressed(key_code :int, shift :bool = false, control := false) 
 ``` python
 	# simulate a enter key is pressed
 	runner.simulate_key_pressed(KEY_ENTER)
+
+	# simulates key combination ctrl+C is pressed
+	runner.simulate_key_pressed(KEY_C, false, true)
 ```
 #+END_QUOTE
 
@@ -53,7 +56,10 @@ Simulates that a key is press.
 func simulate_key_press(key_code :int, shift :bool = false, control := false) -> GdUnitSceneRunner:
 ```
 ``` python
-  # simulate a enter key is press
-  runner.simulate_key_press(KEY_ENTER)
+	# simulate a enter key is press
+	runner.simulate_key_press(KEY_ENTER)
+
+	# simulates key combination ctrl+C is pressed
+	runner.simulate_key_press(KEY_C, false, true)
 ```
 #+END_QUOTE
