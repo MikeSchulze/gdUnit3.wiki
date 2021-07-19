@@ -172,6 +172,8 @@ The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/maste
 
 ** Test Scenes
 
+To test scenes GdUnit provides a [[scene runner|SceneRunner]] where you can use to test the scene processed like at runtime.
+
 This example shows how to spy on a scene and test input events on it.
 #+BEGIN_QUOTE
 ``` python
