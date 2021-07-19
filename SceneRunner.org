@@ -169,3 +169,27 @@ func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 =
 ```
 #+END_QUOTE
 
+*** set_mouse_pos
+Sets the mouse cursor to given position relative to the viewport.
+#+BEGIN_QUOTE
+``` python
+func set_mouse_pos(pos :Vector2) -> GdUnitSceneRunner:
+```
+``` python
+	# sets the current mouse position to 100, 100
+	runner.set_mouse_pos(Vector2(100, 100))
+```
+#+END_QUOTE
+
+*** maximize_view
+Maximizes the window to make the scene visible, sensibly set for debugging reasons to see the scene output.
+#+BEGIN_QUOTE
+``` python
+func maximize_view() -> GdUnitSceneRunner:
+```
+``` python
+	# shows the scene running
+	runner.maximize_view()
+```
+#+END_QUOTE
+
