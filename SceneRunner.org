@@ -1,4 +1,15 @@
 * Scene Runner - Simulate Scene Processing
+** Definition
+A Scene Runner is a tool for simulating interactions on a scene. With this tool you can simulate input events like keyboard or mouse or/and simulate scene processing over a certain number of frames. This is typical used for integration testing a scene.
+
+** How to use it
+Creating a Scene Runner is very simple, you just need to call `scene_runner(<scene>)` in your test-suite. A Scene Runner is managed by the GdUnit API and is automatically freed after use.
+A scene runner can only manage one scene, if you need more you have to create a separate runner for each scene in you test-suite.
+
+```
+    var scene = load("res://my_scene.tscn).instance()
+    var runner = scene_runner(_scene)
+```
 
 * WORK IN PROGRESS !!!!
 
