@@ -324,7 +324,7 @@ Short Example:
 	# wait until the signal `door_closed` is emitted by the scene
 	yield(_runner.simulate_until_signal("door_closed"), "completed")
 ```
-You have to call the `simulate` and `simulate_until_signal` always in enclosed in a yield function!
+You must always call the functions `simulate` and `simulate_until_signal` enclosed in a yield function!
 The yield is need to simulate by correct timings. 
 
 The full example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/RoomDemo3D/test/rooms/RoomWithDoorTest.gd]]
