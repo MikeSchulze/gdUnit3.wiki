@@ -300,8 +300,8 @@ The runner provides two functions to simmulate the scene processing.
 
 
 #+BEGIN_QUOTE
+
 Simulates scene processing for a certain number of frames by given delta peer frame
-This test will fail with a custom failure message
 ``` python
 func simulate(frames: int, delta_peer_frame :float) -> GdUnitSceneRunner:
 ```
@@ -309,8 +309,8 @@ func simulate(frames: int, delta_peer_frame :float) -> GdUnitSceneRunner:
 
 
 #+BEGIN_QUOTE
-# Simulates scene processing until the given signal is emited by the scene
-This test will fail with a custom failure message
+
+Simulates scene processing until the given signal is emited by the scene
 ``` python
 func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
 ```
