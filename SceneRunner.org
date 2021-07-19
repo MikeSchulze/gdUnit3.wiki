@@ -26,3 +26,34 @@ For an example, see [[Advanced Testing|advanced_testing#test-scenes]]
 |[[simulate_until_signal|SceneRunner#simulate_until_signal]] | Simulates scene processing until the given signal is emited by the scene|
 |[[set_mouse_pos|SceneRunner#set_mouse_pos]] | Sets the mouse cursor to given position relative to the viewport.|
 |[[maximize_view|SceneRunner#maximize_view]] | maximizes the window to bring the scene visible|
+
+
+*** simulate_key_pressed
+Simulates that a key has been pressed.
+- key_code : the key code e.g. 'KEY_ENTER'
+- shift : false by default set to true if simmulate shift is press
+- control : false by default set to true if simmulate control is press
+#+BEGIN_QUOTE
+``` python
+func simulate_key_pressed(key_code :int, shift :bool = false, control := false) -> GdUnitSceneRunner:
+```
+``` python
+	# simulate a enter key is pressed
+	runner.simulate_key_pressed(KEY_ENTER)
+```
+#+END_QUOTE
+
+*** simulate_key_press
+Simulates that a key is press.
+- key_code : the key code e.g. 'KEY_ENTER'
+- shift : false by default set to true if simmulate shift is press
+- control : false by default set to true if simmulate control is press
+#+BEGIN_QUOTE
+``` python
+func simulate_key_press(key_code :int, shift :bool = false, control := false) -> GdUnitSceneRunner:
+```
+``` python
+  # simulate a enter key is press
+  runner.simulate_key_press(KEY_ENTER)
+```
+#+END_QUOTE
