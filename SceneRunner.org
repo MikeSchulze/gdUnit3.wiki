@@ -98,3 +98,74 @@ func simulate_mouse_move(relative :Vector2, speed :Vector2 = Vector2.ONE) -> GdU
 	runner.simulate_mouse_move(Vector2(200, 40))
 ```
 #+END_QUOTE
+
+*** simulate_mouse_button_pressed
+Simulates a mouse button pressed
+- buttonIndex: The mouse button identifier, one of the ButtonList button or button wheel constants.
+#+BEGIN_QUOTE
+``` python
+func simulate_mouse_button_pressed(buttonIndex :int) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates mouse left button pressed
+	runner.simulate_mouse_button_pressed(BUTTON_LEFT)
+```
+#+END_QUOTE
+
+*** simulate_mouse_button_press
+Simulates a mouse button press (holding)
+- buttonIndex: The mouse button identifier, one of the ButtonList button or button wheel constants.
+#+BEGIN_QUOTE
+``` python
+func simulate_mouse_button_press(buttonIndex :int) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates mouse left button is press
+	runner.simulate_mouse_button_press(BUTTON_LEFT)
+```
+#+END_QUOTE
+
+*** simulate_mouse_button_release
+Simulates a mouse button released
+- buttonIndex: The mouse button identifier, one of the ButtonList button or button wheel constants.
+#+BEGIN_QUOTE
+``` python
+func simulate_mouse_button_release(buttonIndex :int) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates mouse left button is released
+	runner.simulate_mouse_button_release(BUTTON_LEFT)
+```
+#+END_QUOTE
+
+*** simulate
+Simulates scene processing for a certain number of frames by given delta peer frame
+- frames: amount of frames to process
+- delta_peer_frame: the time delta between a frame in ms
+#+BEGIN_QUOTE
+``` python
+func simulate(frames: int, delta_peer_frame :float) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates scene processing over 60 frames with 10ms for each frame
+	runner.simulate(60, 0.010)
+```
+#+END_QUOTE
+
+*** simulate_until_signal
+Simulates scene processing until the given signal is emited by the scene
+- signal_name: the signal to stop the simulation
+- arg..: optional signal arguments to be match for stop
+#+BEGIN_QUOTE
+``` python
+func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates scene processing until the signal `tree_entered` is emitted
+	runner.simulate_until_signal("tree_entered")
+
+  # simulates scene processing until the signal `my_signal` with arguments ("foo",10) is emitted
+	runner.simulate_until_signal("my_signal", "foo", 10)
+```
+#+END_QUOTE
+
