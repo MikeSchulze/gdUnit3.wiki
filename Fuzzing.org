@@ -9,7 +9,7 @@ To use a fuzzer you only need to extend you test by the argument 'fuzzer = <Fuzz
 
 *since v0.9.5-rc* 
 
-The fuzzer argument name must always start with a prefix `fuzzer`, allowed pattern is <fuzzer>['_', 'a-z', 'A_Z', '0-9'].
+The fuzzer argument *name must always start with a prefix `fuzzer`*, allowed pattern is <fuzzer>['_', 'a-z', 'A_Z', '0-9'].
 
 e.g.  fuzzer_a=myFuzzer(), fuzzerFoo=myFuzzer()
 
