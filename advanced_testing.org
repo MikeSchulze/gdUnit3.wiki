@@ -316,6 +316,17 @@ func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 =
 ```
 #+END_QUOTE
 
+Short Example:
+```
+	# run the scene for 10 frames each frame with a delta of 10ms
+	yield(_runner.simulate(10, .010), "completed")
+
+	# wait until the signal `door_closed` is emitted by the scene
+	yield(_runner.simulate_until_signal("door_closed"), "completed")
+```
+You have to call the `simulate` and `simulate_until_signal` always in enclosed in a yield function!
+The yield is need to simulate by correct timings. 
+
 The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/master/gdUnit3-examples/RoomDemo3D/test/rooms/RoomWithDoorTest.gd]]
 
 
