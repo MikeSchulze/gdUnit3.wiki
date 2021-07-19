@@ -295,8 +295,8 @@ The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/maste
 
 *** Simulate Scene Processing
 
-With the scene runner you can test the scene processed like at runtime.
-The runner provides two functions to simmulate the scene processing.
+With the [[scene runner|SceneRunner]] you can test the scene processed like at runtime.
+The runner provides two functions to simulate the scene processing.
 
 
 #+BEGIN_QUOTE
@@ -310,7 +310,7 @@ func simulate(frames: int, delta_peer_frame :float) -> GdUnitSceneRunner:
 
 #+BEGIN_QUOTE
 
-Simulates scene processing until the given signal is emited by the scene
+Simulates scene processing until the given signal is emitted by the scene
 ``` python
 func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
 ```
