@@ -70,7 +70,6 @@ An assertion tool to verify boolean values.
 |[[is_false|GdUnitBoolAssert#is_false]]| Verifies that the current value is false.|
 
 
-
 ** assert_int
 /GdUnitIntAssert/
 
@@ -117,9 +116,6 @@ An assertion tool to verify float values.
 |[[is_not_zero|GdUnitFloatAssert#is_not_zero]] | Verifies that the current value is not equal to zero.|
 |[[is_in|GdUnitFloatAssert#is_in]] | Verifies that the current value is in the given set of values.|
 |[[is_not_in|GdUnitFloatAssert#is_not_in]] | Verifies that the current value is not in the given set of values.|
-Deprecated and replaced on v0.9.5-rc with is_between
-|[[is_in_range|GdUnitFloatAssert#is_in_range]] | Verifies that the current value is in range (from, to) inclusive from and to.|
-since v0.9.5-rc
 |[[is_between|GdUnitFloatAssert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
 
 
@@ -149,7 +145,6 @@ An assertion tool to verify String values.
 ** assert_vector2
 /GdUnitVector2Assert/
 
-*Since v0.9.5-rc*
 An assertion tool to verify Vector2 values.
 
 |Function|Description|
@@ -169,7 +164,6 @@ An assertion tool to verify Vector2 values.
 ** assert_vector3
 /GdUnitVector3Assert/
 
-*Since v0.9.5-rc*
 An assertion tool to verify Vector3 values.
 
 |Function|Description|
