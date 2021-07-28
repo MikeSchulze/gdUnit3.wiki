@@ -93,9 +93,6 @@ An assertion tool to verify integer values.
 |[[is_not_zero|GdUnitIntAssert#is_not_zero]] | Verifies that the current value is not equal to zero.|
 |[[is_in|GdUnitIntAssert#is_in]]| Verifies that the current value is in the given set of values.|
 |[[is_not_in|GdUnitIntAssert#is_not_in]]| Verifies that the current value is not in the given set of values.|
-Deprecated and replaced on v0.9.5-rc with is_between
-|[[is_in_range|GdUnitIntAssert#is_in_range]]| Verifies that the current value is in range (from, to) inclusive from and to.|
-since v0.9.5-rc
 |[[is_between|GdUnitIntAssert#is_between]] | Verifies that the current value is between the given boundaries (inclusive).|
 
 
