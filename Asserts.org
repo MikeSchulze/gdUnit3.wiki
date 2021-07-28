@@ -109,6 +109,7 @@ An assertion tool to verify float values.
 |[[is_not_null|GdUnitFloatAssert#is_not_null]]| Verifies that the current value is not null.|
 |[[is_equal|GdUnitFloatAssert#is_equal]] | Verifies that the current value is equal to the given one.|
 |[[is_not_equal|GdUnitFloatAssert#is_not_equal]] | Verifies that the current value is not equal to the given one.|
+|[[is_equal_approx|GdUnitFloatAssert#is_equal_approx]] | Verifies that the current and expected value are approximately equal.|
 |[[is_less|GdUnitFloatAssert#is_less]] | Verifies that the current value is less than the given one.|
 |[[is_less_equal|GdUnitFloatAssert#is_less_equal]] | Verifies that the current value is less than or equal the given one.|
 |[[is_greater|GdUnitFloatAssert#is_greater]] | Verifies that the current value is greater than the given one.|
