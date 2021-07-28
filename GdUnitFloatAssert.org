@@ -29,6 +29,24 @@ func assert_float(<current>).is_not_equal(<expected>) -> GdUnitFloatAssert
 #+END_QUOTE
 
 
+*** is_equal_approx
+Verifies that the current and expected value are approximately equal.
+#+BEGIN_QUOTE
+``` python
+func is_equal_approx(expected :float, approx :float) -> GdUnitFloatAssert:
+```
+``` python
+	# this assertion succeeds
+	assert_float(23.19).is_equal_approx(23.2, 0.01)
+	assert_float(23.20).is_equal_approx(23.2, 0.01)
+	assert_float(23.21).is_equal_approx(23.2, 0.01)
+  
+	# this assertion fails because 23.18 and 23.22 are not equal approximately to 23.2 +/- 0.01
+	assert_float(23.18).is_equal_approx(23.2, 0.01)
+	assert_float(23.22).is_equal_approx(23.2, 0.01)
+```
+#+END_QUOTE
+
 *** is_less
 Verifies that the current value is less than the given one.
 #+BEGIN_QUOTE
