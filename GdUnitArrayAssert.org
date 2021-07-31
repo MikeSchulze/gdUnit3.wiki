@@ -166,6 +166,21 @@ func assert_array(<current>).contains_exactly(<expected>) -> GdUnitArrayAssert
 ```
 #+END_QUOTE
 
+*** contains_exactly_in_any_order
+Verifies that the current Array contains exactly only the given values and nothing else, in any order.
+#+BEGIN_QUOTE
+``` python
+func contains_exactly_in_any_order(expected) -> GdUnitArrayAssert:
+```
+``` python
+	# this assertion succeeds, contains all elements but in a different order
+	assert_array([1, 2, 3, 4, 5]).contains_exactly_in_any_order([1, 5, 3, 4, 2])
+	
+	# should fail because the array contains not exacly all elements (5 is missing)
+	assert_array([1, 2, 3, 4]).contains_exactly([1, 4, 3, 2])
+```
+#+END_QUOTE
+
 
 *** extract
 (beta-v0.9.3)
