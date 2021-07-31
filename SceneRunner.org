@@ -217,7 +217,7 @@ Sets how fast or slow the scene simulation is processed (clock ticks versus the 
 func set_time_factor(time_factor := 1.0) -> GdUnitSceneRunner:
 ```
 ``` python
-# sets time factor to 5 
+	# sets time factor to 5 
 	runner.set_time_factor(5)
 	# simulated 60 frames ~5 times faster now  
 	runner.simulate_frames(60)
