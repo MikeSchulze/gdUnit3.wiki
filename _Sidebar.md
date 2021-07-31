@@ -58,6 +58,7 @@
 * [[definition|SceneRunner#definition]]
 * [[set_mouse_pos|SceneRunner#set_mouse_pos]]
 * [[maximize_view|SceneRunner#maximize_view]]
+* [[set_time_factor|SceneRunner#set_time_factor]]
 * [[simulate_key_pressed|SceneRunner#simulate_key_pressed]]
 * [[simulate_key_press|SceneRunner#simulate_key_press]]
 * [[simulate_key_release|SceneRunner#simulate_key_release]]
@@ -66,6 +67,7 @@
 * [[simulate_mouse_button_press|SceneRunner#simulate_mouse_button_press]]
 * [[simulate_mouse_button_release|SceneRunner#simulate_mouse_button_release]]
 * [[simulate|SceneRunner#simulate]]
+* [[simulate_frames|SceneRunner#simulate_frames]]
 * [[simulate_until_signal|SceneRunner#simulate_until_signal]]
 
 
