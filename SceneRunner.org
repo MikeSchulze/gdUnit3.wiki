@@ -14,18 +14,20 @@ A scene runner can only manage one scene, if you need more you have to create a 
 For an example, see [[Advanced Testing|advanced_testing#test-scenes]]
 
 ** Function Overview
-|func|description|
-|[[simulate_key_pressed|SceneRunner#simulate_key_pressed]] | Simulates that a key has been pressed |
-|[[simulate_key_press|SceneRunner#simulate_key_press]] | Simulates that a key is pressed |
-|[[simulate_key_release|SceneRunner#simulate_key_release]] | Simulates that a key has been released |
-|[[simulate_mouse_move|SceneRunner#simulate_mouse_move]] | Simulates a mouse moved to relative position by given speed |
-|[[simulate_mouse_button_pressed|SceneRunner#simulate_mouse_button_pressed]] | Simulates a mouse button pressed |
-|[[simulate_mouse_button_press|SceneRunner#simulate_mouse_button_press]] | Simulates a mouse button press (holding) |
-|[[simulate_mouse_button_release|SceneRunner#simulate_mouse_button_release]] | Simulates a mouse button released |
-|[[simulate|SceneRunner#simulate]] | Simulates scene processing for a certain number of frames by given delta peer frame|
-|[[simulate_until_signal|SceneRunner#simulate_until_signal]] | Simulates scene processing until the given signal is emited by the scene|
-|[[set_mouse_pos|SceneRunner#set_mouse_pos]] | Sets the mouse cursor to given position relative to the viewport.|
-|[[maximize_view|SceneRunner#maximize_view]] | maximizes the window to bring the scene visible|
+|func|description|since|
+|[[simulate_key_pressed|SceneRunner#simulate_key_pressed]] | Simulates that a key has been pressed | |
+|[[simulate_key_press|SceneRunner#simulate_key_press]] | Simulates that a key is pressed | |
+|[[simulate_key_release|SceneRunner#simulate_key_release]] | Simulates that a key has been released | |
+|[[simulate_mouse_move|SceneRunner#simulate_mouse_move]] | Simulates a mouse moved to relative position by given speed | |
+|[[simulate_mouse_button_pressed|SceneRunner#simulate_mouse_button_pressed]] | Simulates a mouse button pressed | |
+|[[simulate_mouse_button_press|SceneRunner#simulate_mouse_button_press]] | Simulates a mouse button press (holding) | |
+|[[simulate_mouse_button_release|SceneRunner#simulate_mouse_button_release]] | Simulates a mouse button released | |
+|[[simulate|SceneRunner#simulate]] | Simulates scene processing for a certain number of frames by given delta peer frame.| |
+|[[simulate_frames|SceneRunner#simulate_frames]] | Simulates scene processing for a certain number of frames (respecting time factor)| 1.0.2|
+|[[simulate_until_signal|SceneRunner#simulate_until_signal]] | Simulates scene processing until the given signal is emited by the scene (respecting time factor)| |
+|[[set_mouse_pos|SceneRunner#set_mouse_pos]] | Sets the mouse cursor to given position relative to the viewport.| |
+|[[maximize_view|SceneRunner#maximize_view]] | maximizes the window to bring the scene visible| |
+|[[set_time_factor|SceneRunner#set_time_factor]] | Sets how fast or slow the scene simulation is processed (clock ticks versus the real).| 1.0.2|
 
 
 *** simulate_key_pressed
@@ -152,6 +154,19 @@ func simulate(frames: int, delta_peer_frame :float) -> GdUnitSceneRunner:
 ```
 #+END_QUOTE
 
+*** simulate_frames
+Simulates scene processing for a certain number of frames by respecting the configured time factor
+- frames: amount of frames to process
+#+BEGIN_QUOTE
+``` python
+func simulate_frames(frames: int) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates scene processing over 60 frames
+	runner.simulate_frames(60)
+```
+#+END_QUOTE
+
 *** simulate_until_signal
 Simulates scene processing until the given signal is emited by the scene
 - signal_name: the signal to stop the simulation
@@ -193,3 +208,18 @@ func maximize_view() -> GdUnitSceneRunner:
 ```
 #+END_QUOTE
 
+*** set_time_factor
+Sets how fast or slow the scene simulation is processed (clock ticks versus the real).
+- It defaults to 1.0. A value of 2.0 means the game moves twice as fast as real life,
+- whilst a value of 0.5 means the game moves at half the regular speed.
+#+BEGIN_QUOTE
+``` python
+func set_time_factor(time_factor := 1.0) -> GdUnitSceneRunner:
+```
+``` python
+# sets time factor to 5 
+	runner.set_time_factor(5)
+	# simulated 60 frames ~5 times faster now  
+	runner.simulate_frames(60)
+```
+#+END_QUOTE
