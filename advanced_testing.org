@@ -298,9 +298,9 @@ The example can be find [[here|https://github.com/MikeSchulze/gdUnit3/blob/maste
 *** Simulate Scene Processing
 
 With the [[scene runner|SceneRunner]] you can test the scene processed like at runtime.
-The runner provides two functions to simulate the scene processing.
+The runner provides functions to simulate the scene processing.
 
-
+** Example
 #+BEGIN_QUOTE
 
 Simulates scene processing for a certain number of frames by given delta peer frame
