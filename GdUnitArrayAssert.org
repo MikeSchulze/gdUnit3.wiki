@@ -270,7 +270,7 @@ Since GdUnit 1.0.3 (not official yet) you can use function name chaining e.g. `g
 	# Builds an extractor by given function name and optional arguments
 	static func extr(<func_name :String>, [args :Array]) -> GdUnitValueExtractor:
 
-        # since 1.0.3
-        static func extr(<func_name :String>[.func_name, ..]) -> GdUnitValueExtractor:
+	# since 1.0.3
+	static func extr(<func_name :String>[.func_name, ..]) -> GdUnitValueExtractor:
 ```
 #+END_QUOTE
