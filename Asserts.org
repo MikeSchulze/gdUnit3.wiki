@@ -1,6 +1,6 @@
 *  A Overview of the GdUnit Asserts
 GdUnit is providing a set of assertions where give you helpful error messages and improves yor test code readability.
-Assertions are type organized and supports fluentable syntax writing.
+Assertions are type organized and supports fluent syntax writing.
 
 Examples of assertions:
 ``` python
