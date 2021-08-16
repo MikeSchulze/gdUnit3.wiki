@@ -247,11 +247,18 @@ class TestObj:
 	# tuple of two
 	assert_array([TestObj.new("A", 10), TestObj.new("B", "foo"), Color.aliceblue, TestObj.new("C", 11)])\
 		.extractv(extr("get_name"), extr("get_value"))\
-		.contains_exactly([tuple("A", 10), tuple("B", "foo"), tuple("n.a.", "n.a."), tuple("C", 11)])
+		.contains_exactly([
+                   tuple("A", 10),
+                   tuple("B", "foo"),
+                   tuple("n.a.", "n.a."), 
+                   tuple("C", 11)])
 	# tuple of three
 	assert_array([TestObj.new("A", 10), TestObj.new("B", "foo", "bar"), TestObj.new("C", 11, 42)])\
 		.extractv(extr("get_name"), extr("get_value"), extr("get_x"))\
-		.contains_exactly([tuple("A", 10, null), tuple("B", "foo", "bar"), tuple("C", 11, 42)])
+		.contains_exactly([
+                   tuple("A", 10, null),
+                   tuple("B", "foo", "bar"), 
+                   tuple("C", 11, 42)])
 ```
 
 
