@@ -206,8 +206,6 @@ An assertion tool to verify arrays.
 
 An assertion tool to verify dictionaries.
 
-*NOT YET IMPLEMENTED!!!*
-
 |Function|Description|
 |[[is_null|GdUnitDictionaryAssert#is_null]] | Verifies that the current value is null.|
 |[[is_not_null|GdUnitDictionaryAssert#is_not_null]] | Verifies that the current value is not null.|
