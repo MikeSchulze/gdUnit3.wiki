@@ -187,7 +187,7 @@ func contains_exactly_in_any_order(expected) -> GdUnitArrayAssert:
 Extracts all values by given function name and optional arguments into a new ArrayAssert. 
 If the elements not accessible by `func_name` the value is converted to `"n.a"`, expecting null values
 
-Since GdUnit 1.0.3 (not official yet) you can use function name chaining e.g. `get_parent.get_name`
+Since GdUnit 1.0.3 you can use function name chaining e.g. `get_parent.get_name`
 
 #+BEGIN_QUOTE
 ``` python
