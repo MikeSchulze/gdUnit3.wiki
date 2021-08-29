@@ -9,7 +9,7 @@ A scene runner can only manage one scene, if you need more you have to create a 
 
 ```
     var scene = load("res://my_scene.tscn).instance()
-    var runner = scene_runner(_scene)
+    var runner = scene_runner(scene)
 ```
 For an example, see [[Advanced Testing|advanced_testing#test-scenes]]
 
