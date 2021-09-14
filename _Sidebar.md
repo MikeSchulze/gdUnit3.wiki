@@ -91,6 +91,7 @@
   * [[simulate|SceneRunner#simulate]]
   * [[simulate_frames|SceneRunner#simulate_frames]]
   * [[simulate_until_signal|SceneRunner#simulate_until_signal]]
+  * [[simulate_until_object_signal|SceneRunner#simulate_until_object_signal]]
 </details>
 
 
