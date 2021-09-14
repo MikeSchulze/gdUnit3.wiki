@@ -24,7 +24,8 @@ For an example, see [[Advanced Testing|advanced_testing#test-scenes]]
 |[[simulate_mouse_button_release|SceneRunner#simulate_mouse_button_release]] | Simulates a mouse button released | |
 |[[simulate|SceneRunner#simulate]] | Simulates scene processing for a certain number of frames by given delta peer frame.| |
 |[[simulate_frames|SceneRunner#simulate_frames]] | Simulates scene processing for a certain number of frames (respecting time factor)| 1.0.2|
-|[[simulate_until_signal|SceneRunner#simulate_until_signal]] | Simulates scene processing until the given signal is emited by the scene (respecting time factor)| |
+|[[simulate_until_signal|SceneRunner#simulate_until_signal]] | Simulates scene processing until the given signal is emited by the scene (respecting time factor)| 1.0.6|
+|[[simulate_until_object_signal|SceneRunner#simulate_until_object_signal]] | Simulates scene processing until the given signal is emitted by the given object (respecting time factor)| |
 |[[set_mouse_pos|SceneRunner#set_mouse_pos]] | Sets the mouse cursor to given position relative to the viewport.| |
 |[[maximize_view|SceneRunner#maximize_view]] | maximizes the window to bring the scene visible| |
 |[[set_time_factor|SceneRunner#set_time_factor]] | Sets how fast or slow the scene simulation is processed (clock ticks versus the real).| 1.0.2|
@@ -168,9 +169,9 @@ func simulate_frames(frames: int) -> GdUnitSceneRunner:
 #+END_QUOTE
 
 *** simulate_until_signal
-Simulates scene processing until the given signal is emited by the scene
+Simulates scene processing until the given signal is emitted by the scene
 - signal_name: the signal to stop the simulation
-- arg..: optional signal arguments to be match for stop
+- arg..: optional signal arguments to be matched for stop
 #+BEGIN_QUOTE
 ``` python
 func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
@@ -181,6 +182,22 @@ func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 =
 
   # simulates scene processing until the signal `my_signal` with arguments ("foo",10) is emitted
 	runner.simulate_until_signal("my_signal", "foo", 10)
+```
+#+END_QUOTE
+
+*** simulate_until_object_signal (since v1.0.6)
+Simulates scene processing until the given signal is emitted by the given object
+- source: the object that should emit the signal
+- signal_name: the signal to stop the simulation
+- arg..: optional signal arguments to be matched for stop	
+#+BEGIN_QUOTE
+``` python
+func simulate_until_object_signal(source :Object, signal_name :String, arg0 = null, arg1 = null, arg2 = null, arg3 = null, arg4 = null, arg5 = null) -> GdUnitSceneRunner:
+```
+``` python
+	# simulates scene processing until the signal `door_closed` is emitted by door
+	runner.simulate_until_object_signal(door, "door_closed")
+
 ```
 #+END_QUOTE
 
