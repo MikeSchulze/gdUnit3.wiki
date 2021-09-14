@@ -185,7 +185,7 @@ func simulate_until_signal(signal_name :String, arg0 = null, arg1 = null, arg2 =
 ```
 #+END_QUOTE
 
-*** simulate_until_object_signal (since v1.0.6)
+*** simulate_until_object_signal
 Simulates scene processing until the given signal is emitted by the given object
 - source: the object that should emit the signal
 - signal_name: the signal to stop the simulation
