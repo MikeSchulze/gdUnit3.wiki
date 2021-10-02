@@ -25,6 +25,9 @@ To get an overview of the available commands, execute it with the command `-help
      -i <testsuite_name|testsuite_name:test-name>
 
   [-c, --continue]                        By default GdUnit will abort on first test failure to be fail fast, instead of stop after first failure you can use this option to run the complete test set.
+
+  [-conf, --config]                       Run all tests by given test configuration. Default is 'GdUnitRunner.cfg'
+     -conf [testconfiguration.cfg]
 ````
 
 ## Preconditions to run on Windows 10
@@ -90,6 +93,18 @@ You can also specify skipping by testsuite name and/or testcase name.
 # runs all testsiutes located under the directory /myProject/test' exclusive testsuite 'ClassATest' and 'ClassBTest:test_abc'
 testrun -a /myProject/test -i ClassATest -i ClassBTest:test_abc
 ```
+
+You can also rerun the latest test execution (executed over the UI GdUnit-inspector)  (**since v1.0.6**)
+```
+# loads latest GdUnitRunner.cfg and runs the configured tests
+testrun -conf
+```
+
+```
+# loads a specific test configuration and runs the configured tests (since v1.0.6)
+testrun -conf <test_config.cfg>
+```
+
 
 The report is stored by default under `/reports`. You can also change the default report directory invidually with the option `-rd [directory]`.
 By default, the last 20 reports are saved, older reports are automatically deleted. You can change the number with `-rc [number]`.
