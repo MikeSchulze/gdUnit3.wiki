@@ -235,7 +235,7 @@ An assertion tool to verify Objects.
 
 
 ** assert_func
-/GdUnitFuncAssert/
+/GdUnitFuncAssert/ since v1.0.6
 
 An assertion tool that waits until a certain time for an expected function return value. When the timeout is reached, the assertion fails with a timeout error.
 
