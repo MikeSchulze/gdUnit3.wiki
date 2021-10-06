@@ -1,0 +1,25 @@
+*** is_equal
+Waits until the return value of the function is equal to the expected value until the wait time has expired.
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_equal(<expected>) -> GdUnitAssert
+```
+``` python
+	# waits until get_count() returns 9 or fails after default timeout of 2s
+	yield(assert_func(self, "get_count").is_equal(9.0), "completed")
+```
+#+END_QUOTE
+
+*** is_not_equal
+Waits until the return value of the function is NOT equal to the expected value until the wait time has expired.
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_not_equal(<expected>) -> GdUnitAssert
+```
+``` python
+	# waits until get_state() returns different value than "idle" or fails after default timeout of 2s
+	yield(assert_func(self, "get_state").is_not_equal("idle"), "completed")
+```
+#+END_QUOTE
+
+... to be continue
