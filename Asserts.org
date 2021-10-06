@@ -237,8 +237,7 @@ An assertion tool to verify Objects.
 ** assert_func
 /GdUnitFuncAssert/
 
-An assertion tool to wait until a specifig time for a expected function return value.
-If the assert timeout reached the assertion will fail with a timeout failure.
+An assertion tool that waits until a certain time for an expected function return value. When the timeout is reached, the assertion fails with a timeout error.
 
 |Function|Description|
 |[[is_null|GdUnitFuncAssert#is_null]]| Verifies that the current value is null.|
