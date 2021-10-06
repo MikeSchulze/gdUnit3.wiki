@@ -234,6 +234,20 @@ An assertion tool to verify Objects.
 |[[is_not_instanceof|GdUnitObjectAssert#is_not_instanceof]]| Verifies that the current value is not an instance of the given type.|
 
 
+** assert_func
+/GdUnitFuncAssert/
+
+An assertion tool to wait until a specifig time for a expected function return value.
+If the assert timeout reached the assertion will fail with a timeout failure.
+
+|Function|Description|
+|[[is_null|GdUnitFuncAssert#is_null]]| Verifies that the current value is null.|
+|[[is_not_null|GdUnitFuncAssert#is_not_null]]| Verifies that the current value is not null.|
+|[[is_equal|GdUnitFuncAssert#is_equal]]| Verifies that the current value is equal to expected one.|
+|[[is_not_equal|GdUnitFuncAssert#is_not_equal]]| Verifies that the current value is not equal to expected one.|
+|[[is_true|GdUnitFuncAssert#is_true]] | Verifies that the current value is true.|
+|[[is_false|GdUnitFuncAssert#is_false]]| Verifies that the current value is false.|
+
 ** assert_result
 /GdUnitResultAssert/
 
