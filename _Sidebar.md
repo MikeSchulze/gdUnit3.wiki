@@ -21,6 +21,8 @@
   * [[assert_vector2|Asserts#assert_vector2]] > [[Details|GdUnitVector2Assert]]
   * [[assert_vector3|Asserts#assert_vector3]] > [[Details|GdUnitVector3Assert]]
   * [[assert_object|Asserts#assert_object]] > [[Details|GdUnitObjectAssert]]
+  * [[assert_func|Asserts#assert_func]] > [[Details|GdUnitFuncAssert]]
+  * [[assert_signal|Asserts#assert_signal]] > [[Details|GdUnitSignalAssert]]
   * [[assert_result|Asserts#assert_result]] > [[Details|GdUnitResultAssert]]
   * [[assert_file|Asserts#assert_file]] > [[Details|GdUnitFileAssert]]
   * [[assert_that|Asserts#assert_that]] > [[Details|GdUnitThATAssert]]
