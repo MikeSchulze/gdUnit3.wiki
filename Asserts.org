@@ -256,9 +256,9 @@ An Assertion Tool to verify for emitted signals until a certain time. When the t
 The default timeout of 2s can be overridden by wait_until(<time in ms>)
 
 |Function|Description|
-|[[is_emitted|GdUnitSignakAssert#is_emitted]]| Verifies that given signal is emitted until waiting time.|
-|[[is_not_emitted|GdUnitSignakAssert#is_not_emitted]]| Verifies that given signal is NOT emitted until waiting time.|
-|[[wait_until|GdUnitSignakAssert#wait_until]]| Sets the assert signal timeout in ms.|
+|[[is_emitted|GdUnitSignalAssert#is_emitted]]| Verifies that given signal is emitted until waiting time.|
+|[[is_not_emitted|GdUnitSignalAssert#is_not_emitted]]| Verifies that given signal is NOT emitted until waiting time.|
+|[[wait_until|GdUnitSignalAssert#wait_until]]| Sets the assert signal timeout in ms.|
 
 
 ** assert_result
