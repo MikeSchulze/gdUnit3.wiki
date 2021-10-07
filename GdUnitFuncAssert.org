@@ -22,4 +22,51 @@ func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_not_
 ```
 #+END_QUOTE
 
-... to be continue
+*** is_null
+Waits until the return value of the function is NULL until the wait time has expired.
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_null() -> GdUnitAssert
+```
+``` python
+	# waits until get_parent() returns NULL or fails after default timeout of 2s
+	yield(assert_func(self, "get_parent").is_null(), "completed")
+```
+#+END_QUOTE
+
+*** is_not_null
+Waits until the return value of the function is NOT NULL until the wait time has expired.
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_not_null() -> GdUnitAssert
+```
+``` python
+	# waits until get_parent() returns not NULL or fails after default timeout of 2s
+	yield(assert_func(self, "get_parent").is_not_null(), "completed")
+```
+#+END_QUOTE
+
+
+*** is_true
+Waits until the return value of the function is true until the wait time has expired.
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_true() -> GdUnitAssert
+```
+``` python
+	# waits until has_parent() returns true or fails after default timeout of 2s
+	yield(assert_func(self, "has_parent").is_true(), "completed")
+```
+#+END_QUOTE
+
+*** is_false
+Waits until the return value of the function is false until the wait time has expired.
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_false() -> GdUnitAssert
+```
+``` python
+	# waits until has_parent() returns false or fails after default timeout of 2s
+	yield(assert_func(self, "has_parent").is_false(), "completed")
+```
+#+END_QUOTE
