@@ -1,3 +1,5 @@
+*** An assertion tool that waits until a certain time for an expected function return value. When the timeout is reached, the assertion fails with a timeout error.
+
 *** is_equal
 Waits until the return value of the function is equal to the expected value until the wait time has expired.
 #+BEGIN_QUOTE
