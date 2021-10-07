@@ -72,3 +72,16 @@ func assert_func(<instance :Object>, <func_name :String>, [args :Array]).is_fals
 	yield(assert_func(self, "has_parent").is_false(), "completed")
 ```
 #+END_QUOTE
+
+
+*** wait_until
+Sets the timeout in ms to wait the function returnd the expected value, if the time over a failure is emitted
+#+BEGIN_QUOTE
+``` python
+func assert_func(<instance :Object>, <func_name :String>, [args :Array]).wait_until(<timeout>) -> GdUnitFuncAssert
+```
+``` python
+	# waits until has_parent() returns false or fails after custom timeout of 5s
+	yield(assert_func(self, "has_parent").wait_until(5000).is_false(), "completed")
+```
+#+END_QUOTE
