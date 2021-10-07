@@ -11,7 +11,7 @@ func assert_signal(<instance :Object>).is_emitted(<signal_name>, [args :Array]) 
 #+END_QUOTE
 
 *** is_not_emitted
-Waits until the specified timeout to check if the signal was NOT sent
+Waits until the specified timeout to check if the signal was NOT emitted
 #+BEGIN_QUOTE
 ``` python
 func assert_signal(<instance :Object>).is_not_emitted(<signal_name>, [args :Array]) -> GdUnitSignalAssert
