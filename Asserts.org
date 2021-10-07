@@ -237,7 +237,7 @@ An assertion tool to verify Objects.
 ** assert_func
 /GdUnitFuncAssert/ since v1.0.6
 
-An assertion tool that waits until a certain time for an expected function return value. When the timeout is reached, the assertion fails with a timeout error. The default timeout of 2s can be overriden by wait_until(<time in ms>)
+An assertion tool that waits until a certain time for an expected function return value. When the timeout is reached, the assertion fails with a timeout error. The default timeout of 2s can be overridden by wait_until(<time in ms>)
 
 |Function|Description|
 |[[is_null|GdUnitFuncAssert#is_null]]| Verifies that the current value is null.|
@@ -247,6 +247,19 @@ An assertion tool that waits until a certain time for an expected function retur
 |[[is_true|GdUnitFuncAssert#is_true]] | Verifies that the current value is true.|
 |[[is_false|GdUnitFuncAssert#is_false]]| Verifies that the current value is false.|
 |[[wait_until|GdUnitFuncAssert#wait_until]]| Sets the timeout in ms to wait the function returnd the expected value.|
+
+
+** assert_signal
+/GdUnitSignalAssert/ since v1.0.6
+
+An Assertion Tool to verify for emitted signals until a certain time. When the timeout is reached, the assertion fails with a timeout error.
+The default timeout of 2s can be overridden by wait_until(<time in ms>)
+
+|Function|Description|
+|[[is_emitted|GdUnitSignakAssert#is_emitted]]| Verifies that given signal is emitted until waiting time.|
+|[[is_not_emitted|GdUnitSignakAssert#is_not_emitted]]| Verifies that given signal is NOT emitted until waiting time.|
+|[[wait_until|GdUnitSignakAssert#wait_until]]| Sets the assert signal timeout in ms.|
+
 
 ** assert_result
 /GdUnitResultAssert/
