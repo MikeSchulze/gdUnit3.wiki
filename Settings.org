@@ -1,0 +1,24 @@
+* GdUnit3 Settings
+To open the setting press the tools button on the GdUnit inspector.
+<insert image here>
+
+** Common Settings
+*** server connection timout
+ - The server connection timout specifies the maximum time in seconds that the test runner client waits when the communication between editor and runner is interrupted. 
+*** update notification enabled
+ - Enables/disables the GdUnit update notification. When enabled, an update notification is displayed when Godot is started to inform about a new update to be installed.
+** Test Settings
+*** test root folder
+- Defines the root folder where tests are generated.
+
+The tests are usually located parallel to the source code under 'test'. You can leave it empty to create tests in the source folder.
+```
+   res://project/src/folder_a/folder_b/my_class.gd
+   res://project/test/folder_a/folder_b/my_class_test.gd
+```
+
+*** test suite naming convention
+
+TBC
+
+** Report Settings
