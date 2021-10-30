@@ -46,6 +46,7 @@ func test_example():
 
 ## Getting Started
 * [Install](Install)
+* [Settings](Settings)
 * [Create your first Test](FirstStep)
 * [Advanced Testing](advanced_testing)
 * [Test Suite](TestSuite)
