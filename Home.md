@@ -6,7 +6,7 @@
 ![Godot v3.3.2](https://img.shields.io/badge/Godot-v3.3.2-%23478cbf?logo=godot-engine&logoColor=white)
 
 ***
-## GdUnit3 V1.0.3
+## GdUnit3 V1.1.0
 
  * You are welcome to test in and send me your feedback
  * You are welcome to suggest improvements
