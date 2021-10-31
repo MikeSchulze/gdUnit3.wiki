@@ -19,9 +19,9 @@ The tests are usually located parallel to the source code under 'test'. You can 
 
 *** test suite naming convention
 - Configures how to generate the test-suite file name. 
-1. AUTO_DETECT - Will generate the file name by source file naming convention.
-2. SNAKE_CASE  - Will genrate the file name in snake case convention.
-3. PASCAL_CASE - Will genrate the file name in pascal case convention.
+1. *AUTO_DETECT* - generates the file name by source file naming convention.
+2. *SNAKE_CASE*  - genrates the file name in snake case convention.
+3. *PASCAL_CASE* - genrates the file name in pascal case convention.
 
 *** test timeout seconds
 - Configures the default timeout for the test case in seconds. If a test case runs longer than the specified timeout, the test is interrupted and fails.
@@ -33,5 +33,12 @@ func test_foo(timeout = 2000) :
  ...
 ```
 
-** Report Settings
-*** 
+** Report Settings - Asserts
+*** verbose errors
+- Suppresses internal error reporting for failed assert conditions.
+
+*** verbose warnings
+Suppresses internal warning reporting for failed assert conditions.
+
+*** verbose orphans
+Enable/disable the orphan node reporting
