@@ -73,3 +73,37 @@ func after_test():
    # clean up your test data
    ...
 ```
+#+END_QUOTE
+
+** test case
+A test case document described detailed summary of what scenarios will be tested.
+A test case must be start with the prefix *test_* and should a meaningfull name to represent what the test does.
+#+BEGIN_QUOTE
+``` python
+func test_strint_to_lower() -> void:
+   assert_str("AbcD".to_lower()).is_equal("abcd")
+```
+#+END_QUOTE
+
+
+** How to fail fast
+A test case can fail by one or more assertions. This means that a test is not aborted at the first failed assertion. GdScript does not have exceptions that allow this, so we have to manually deal with a failed assertion here. For this we can use the function *is_failure* to test for an failure and abort.
+
+#+BEGIN_QUOTE
+``` python
+
+func test_foo():
+   # do some assertions
+   assert_str("").is_empty()
+   # last assert was succes 
+   if is_failure():
+      return
+   asset_str("abc").is_empty()
+   # last assert was failure, now abort the test here
+   if is_failure():
+      return
+
+   ...
+ 
+```
+#+END_QUOTE
