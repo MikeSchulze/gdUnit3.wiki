@@ -22,8 +22,8 @@ The tests are usually located parallel to the source code under 'test'. You can 
 *** test suite naming convention
 - Configures how to generate the test-suite file name. 
 1. *AUTO_DETECT* - generates the file name by source file naming convention.
-2. *SNAKE_CASE*  - genrates the file name in snake case convention.
-3. *PASCAL_CASE* - genrates the file name in pascal case convention.
+2. *SNAKE_CASE*  - generates the file name in snake case convention.
+3. *PASCAL_CASE* - generates the file name in pascal case convention.
 
 *** test timeout seconds
 - Configures the default timeout for the test case in seconds. If a test case runs longer than the specified timeout, the test is interrupted and fails.
