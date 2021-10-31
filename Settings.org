@@ -1,8 +1,10 @@
 * GdUnit3 Settings
 To open the setting press the tools button on the GdUnit inspector.
-<insert image here>
+
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/settings/toolbar-settings.png]]
 
 ** Common Settings
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/settings/tab-common.png]]
 *** server connection timout
  - The server connection timout specifies the maximum time in seconds that the test runner client waits when the communication between editor and runner is interrupted. 
 *** update notification enabled
@@ -34,6 +36,7 @@ func test_foo(timeout = 2000) :
 ```
 
 ** Report Settings - Asserts
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/settings/tab-report.png]]
 *** verbose errors
 - Suppresses internal error reporting for failed assert conditions.
 
@@ -42,3 +45,12 @@ Suppresses internal warning reporting for failed assert conditions.
 
 *** verbose orphans
 Enable/disable the orphan node reporting
+
+** Templates
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/settings/tab-templates.png]]
+*** test suite template
+- This template is used to generate your test-suite. 
+You can edit and save the template to personalize it.  
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/settings/template.png]]
+All supported tags can be viewed by pressing the *Supported Tags* button.
+[[https://github.com/MikeSchulze/gdUnit3/wiki/images/settings/template-tags.png]]
