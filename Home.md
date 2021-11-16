@@ -4,6 +4,9 @@
 ![Godot v3.3](https://img.shields.io/badge/Godot-v3.3-%23478cbf?logo=godot-engine&logoColor=white)
 ![Godot v3.3.1](https://img.shields.io/badge/Godot-v3.3.1-%23478cbf?logo=godot-engine&logoColor=white)
 ![Godot v3.3.2](https://img.shields.io/badge/Godot-v3.3.2-%23478cbf?logo=godot-engine&logoColor=white)
+![Godot v3.3.3](https://img.shields.io/badge/Godot-v3.3.3-%23478cbf?logo=godot-engine&logoColor=white)
+![Godot v3.3.4](https://img.shields.io/badge/Godot-v3.3.4-%23478cbf?logo=godot-engine&logoColor=white)
+![Godot v3.4](https://img.shields.io/badge/Godot-v3.4-%23478cbf?logo=godot-engine&logoColor=white)
 
 ***
 ## GdUnit3 V1.1.0
@@ -21,6 +24,7 @@ GdUnit is a testing framework for Godot. GdUnit is important in the development 
 * Fully integrated in the Godot editor
 * Run test-suite(s) by using the context menu on FileSystem, ScriptEditor or GdUnitInspector
 * Create test's directly from the ScriptEditor
+* Configurable template for the creation of a new test-suite
 * A spacious set of Asserts use to verify your code
 * Argument matchers to verify the behavior of a function call by a specified argument type.
 * Fluent syntax support
@@ -33,7 +37,7 @@ GdUnit is a testing framework for Godot. GdUnit is important in the development 
   * Simulate scene processing by a certain number of frames
   * Simulate scene proccessing by waiting for a specific signal
 * Update Notifier to install latest version from GitHub
-* Command Line Tool [[Command-Line-Tool]]
+* Command Line Tool
 
 
 ## Example
