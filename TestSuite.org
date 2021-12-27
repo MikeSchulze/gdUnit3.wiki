@@ -12,7 +12,7 @@ Execution Graph for a test-suite
     ### loops over all tests
      # init next test-case
      |-before_test()
-        # execute test-case
+        # execute test-case (1-n iterations)
         |- test()
      # clean-up current test-case
      |- after_test()
