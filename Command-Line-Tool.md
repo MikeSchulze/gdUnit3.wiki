@@ -125,6 +125,15 @@ You can control the created reports by advanced options.
 ```
 To get an overview of all advaced options use `--help-advanced`.
 
+
+## Return Codes
+The tool ends with a certain return code, where you can check if the tests were completed successfully.
+```
+0   = all tests success
+100 = ends with test failures
+101 = ends with test warnings
+```
+
 ## The Report
 The GdUnit command line tool generates a modern HTML report with which you can quickly get an overview of the executed tests. 
 [[images/reports/GdUnit3Report-main.png]]
